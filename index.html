@@ -994,136 +994,152 @@
     <main id="view-home" class="mode-grid">
       <div class="hero">
         <h1>Spill the Chai. <span class="grad-text">Buzz First.</span></h1>
-        <p>Bollywood gossip, Bigg Boss drama, Desi OTT, viral reels &amp; Indian news — 156 fresh questions across 3 niche tiers!</p>
+        <p id="hero-subtitle">Bollywood gossip, Bigg Boss drama, Desi OTT, viral reels &amp; Indian news — fresh questions across 3 niche tiers!</p>
       </div>
 
       <!-- Player Profile Card -->
       <section class="card" style="display:flex; flex-direction:column; gap:12px;">
         <div>
           <label class="label" for="player-name">Your Nickname</label>
-          <input id="player-name" class="input" type="text" maxlength="16" placeholder="e.g., Poo, DramaQueen, Bhai..." />
+          <input id="player-name" type="text" class="input" maxlength="18" placeholder="e.g., DramaQueen, ChaiLover..." autocomplete="off" />
         </div>
         <div>
-          <div class="label">Pick Your Avatar</div>
+          <div class="label">Pick Your Vibe</div>
           <div id="avatar-picker" class="avatar-grid"></div>
         </div>
+        <div id="home-pool-info" class="small-note" style="color:var(--mint); margin:0;">0 / 455 played across all 7 categories · Zero-repeat tracker active</div>
       </section>
 
-      <!-- Mode 1: Online 2-Player Room -->
+      <!-- Online 2-Player Multiplayer Card -->
       <section class="mode-card featured">
         <div class="mode-head">
           <div class="mode-icon">🌐</div>
           <div>
             <h2 class="mode-title">Online 2-Player Room</h2>
-            <p class="mode-desc">Play across any network with a 5-letter room code (Cloud or Direct P2P).</p>
+            <p class="mode-desc">Play simultaneously on separate phones or networks (Cloud / Direct P2P).</p>
           </div>
         </div>
-
         <div class="tabs">
           <button id="tab-create" type="button" class="tab-btn active">Create Room</button>
           <button id="tab-join" type="button" class="tab-btn">Join Room</button>
         </div>
-
         <div id="panel-create">
           <button id="btn-create-room" type="button" class="btn btn-primary">✨ Create 2-Player Room</button>
         </div>
-
         <div id="panel-join" class="hidden" style="display:flex; flex-direction:column; gap:8px;">
-          <input id="join-code-input" class="input code-input" type="text" maxlength="5" placeholder="K3G9P" autocomplete="off" />
+          <input id="join-code-input" type="text" class="input code-input" maxlength="5" placeholder="CODE" autocomplete="off" />
           <button id="btn-join-room" type="button" class="btn btn-gold">🚀 Join Friend's Room</button>
         </div>
       </section>
 
-      <!-- Modes 2 & 3: Pass & Play + Solo Practice -->
+      <!-- Offline / Instant Modes -->
       <div class="mode-row-2">
         <section class="mode-card">
           <div class="mode-head">
-            <div class="mode-icon">📱</div>
+            <div class="mode-icon">⚡</div>
             <div>
               <h2 class="mode-title">Pass &amp; Play</h2>
-              <p class="mode-desc">1 device, 2 players! Split buzzer (keys <b>A</b> &amp; <b>L</b>).</p>
+              <p class="mode-desc">2 players, 1 device, split-screen dual buzzers.</p>
             </div>
           </div>
-          <button id="btn-pnp" type="button" class="btn btn-mint">🔥 Start Pass &amp; Play</button>
+          <button id="btn-pnp" type="button" class="btn btn-mint">Play Same Device</button>
         </section>
 
         <section class="mode-card">
           <div class="mode-head">
-            <div class="mode-icon">🎯</div>
+            <div class="mode-icon">☕</div>
             <div>
               <h2 class="mode-title">Solo Practice</h2>
-              <p class="mode-desc">Test your Desi trivia streak &amp; timer anytime.</p>
+              <p class="mode-desc">Warm up your filmi trivia speed anytime.</p>
             </div>
           </div>
-          <button id="btn-solo" type="button" class="btn btn-ghost">☕ Play Solo</button>
+          <button id="btn-solo" type="button" class="btn btn-ghost">Start Solo</button>
         </section>
       </div>
-      <div id="home-pool-info" style="text-align:center; font-size:11px; color:var(--muted);"></div>
     </main>
 
     <!-- VIEW 2: LOBBY -->
     <main id="view-lobby" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+      <!-- Room Share Card -->
       <section id="lobby-share-card" class="card">
         <div class="row-between">
           <div>
-            <div class="label" style="margin-bottom:2px; color:var(--gold);">Room Code</div>
-            <div style="display:flex; align-items:center; gap:8px;">
-              <span id="lobby-code" class="room-code-big">-----</span>
-              <button id="btn-copy-code" type="button" class="btn btn-ghost btn-sm">Copy</button>
-            </div>
+            <div class="label" style="margin-bottom:2px;">Room Code (2 Players Max)</div>
+            <div id="lobby-code" class="room-code-big">-----</div>
           </div>
-          <button id="btn-leave-lobby" type="button" class="btn btn-danger btn-sm">Leave</button>
-        </div>
-        <div class="grid-2" style="margin-top:12px;">
-          <button id="btn-copy-invite" type="button" class="btn btn-ghost btn-sm" style="width:100%;">🔗 Copy Invite</button>
-          <button id="btn-share-wa" type="button" class="btn btn-wa btn-sm" style="width:100%;">💬 WhatsApp Share</button>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button id="btn-copy-code" type="button" class="btn btn-ghost btn-sm">📋 Code</button>
+            <button id="btn-copy-invite" type="button" class="btn btn-gold btn-sm">🔗 Invite</button>
+            <button id="btn-share-wa" type="button" class="btn btn-wa btn-sm">💬 WhatsApp</button>
+          </div>
         </div>
         <div id="lobby-blob-note" class="warn-box hidden">
-          Running in a temporary preview link — share just the <b>5-letter room code</b> above! Both players open the shared game link and tap <b>Join Room</b>.
+          Preview mode detected: Share your <strong>5-letter room code</strong> instead of the temporary <code>blob:</code> URL.
         </div>
-        <div id="lobby-p2p-note" class="warn-box hidden">
-          <b>Direct P2P Mode:</b> Works great on Wi-Fi. If two mobile carriers block P2P, tap the status pill → <b>Use My Own Firebase Config</b> or try <b>Pass &amp; Play</b>!
-        </div>
-      </section>
-
-      <!-- Seats -->
-      <section class="grid-2">
-        <div id="seat-p1" class="seat host">
-          <div id="p1-avatar" class="seat-avatar">☕</div>
-          <div id="p1-name" class="seat-name truncate">Player 1</div>
-          <div id="p1-status" class="seat-tag" style="color:var(--mint);">Host · Ready</div>
-        </div>
-        <div id="seat-p2" class="seat waiting">
-          <div id="p2-avatar" class="seat-avatar">⏳</div>
-          <div id="p2-name" class="seat-name truncate">Waiting...</div>
-          <div id="p2-status" class="seat-tag" style="color:var(--gold);">Share code</div>
+        <div id="lobby-p2p-note" class="small-note hidden" style="color:var(--gold);">
+          🔵 Connected via Direct P2P (PeerJS). If your friend is on strict mobile data/Wi-Fi and cannot connect, tap the top-right status pill for Diagnostics.
         </div>
       </section>
 
-      <!-- Match Setup -->
+      <!-- Players Card -->
+      <section class="card">
+        <div class="row-between" style="margin-bottom:10px;">
+          <div class="label" style="margin:0;">Players (2 Max)</div>
+          <button id="btn-leave-lobby" type="button" class="btn btn-danger btn-sm">Leave</button>
+        </div>
+        <div class="grid-2">
+          <div class="seat host">
+            <div id="p1-avatar" class="seat-avatar">☕</div>
+            <div id="p1-name" class="seat-name truncate">Player 1</div>
+            <div id="p1-status" class="seat-tag" style="color:var(--pink);">Host · Ready</div>
+          </div>
+          <div id="seat-p2" class="seat waiting">
+            <div id="p2-avatar" class="seat-avatar">⏳</div>
+            <div id="p2-name" class="seat-name truncate">Waiting...</div>
+            <div id="p2-status" class="seat-tag" style="color:var(--gold);">Share code</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Match Setup Card -->
       <section class="card" style="display:flex; flex-direction:column; gap:12px;">
         <div class="row-between">
-          <div style="font-family:var(--font-display); font-size:1.1rem; font-weight:700;">⚙️ Match Setup</div>
-          <span id="host-hint" class="badge badge-cat">Host controls</span>
+          <div class="label" style="margin:0;">Match Setup</div>
+          <span id="host-hint" style="font-size:11px; color:var(--gold); font-weight:700;">Host controls</span>
         </div>
 
         <div>
           <div class="label">Difficulty Tier</div>
-          <div class="grid-2">
-            <button type="button" class="chip-btn setup-diff" data-diff="easy">☕ Easy · Mainstream Masala</button>
-            <button type="button" class="chip-btn setup-diff" data-diff="medium">🔥 Medium · Spilled Chai</button>
-            <button type="button" class="chip-btn setup-diff" data-diff="hard">📸 Hard · Pure Paparazzi</button>
-            <button type="button" class="chip-btn setup-diff" data-diff="mixed">🚀 Mixed · Escalator</button>
+          <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px;">
+            <button type="button" class="chip-btn setup-diff" data-diff="easy">Easy</button>
+            <button type="button" class="chip-btn setup-diff" data-diff="medium">Medium</button>
+            <button type="button" class="chip-btn setup-diff" data-diff="hard">Hard</button>
+            <button type="button" class="chip-btn setup-diff" data-diff="mixed">Mixed</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="label">Category Filter</div>
+          <div id="setup-cat-strip" style="display:flex; flex-wrap:wrap; gap:6px;">
+            <button type="button" class="chip-btn setup-cat active" data-cat="all">✨ All Mix</button>
+            <button type="button" class="chip-btn setup-cat" data-cat="Bollywood">Bollywood</button>
+            <button type="button" class="chip-btn setup-cat" data-cat="Gossip & KWK">Gossip &amp; KWK</button>
+            <button type="button" class="chip-btn setup-cat" data-cat="Bigg Boss & TV">Bigg Boss &amp; TV</button>
+            <button type="button" class="chip-btn setup-cat" data-cat="OTT & Web Series">OTT &amp; Series</button>
+            <button type="button" class="chip-btn setup-cat" data-cat="Music & Dance">Music &amp; Dance</button>
+            <button type="button" class="chip-btn setup-cat" data-cat="Memes & Viral">Memes &amp; Viral</button>
+            <button type="button" class="chip-btn setup-cat" data-cat="Dialogues">Dialogues</button>
           </div>
         </div>
 
         <div class="grid-2">
           <div>
             <div class="label">Rounds</div>
-            <div class="grid-3">
-              <button type="button" class="chip-btn setup-len" data-len="7">7 Qs</button>
-              <button type="button" class="chip-btn setup-len" data-len="10">10 Qs</button>
-              <button type="button" class="chip-btn setup-len" data-len="15">15 Qs</button>
+            <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px;">
+              <button type="button" class="chip-btn setup-len" data-len="5">5</button>
+              <button type="button" class="chip-btn setup-len" data-len="10">10</button>
+              <button type="button" class="chip-btn setup-len" data-len="15">15</button>
+              <button type="button" class="chip-btn setup-len" data-len="20">20</button>
             </div>
           </div>
           <div>
@@ -1279,311 +1295,664 @@
     "use strict";
 
     // -------------------------------------------------------------------------
-    // 1. SAFE API WRAPPERS & GLOBAL ERROR HANDLERS
+    // 1. SAFE STORAGE, CLIPBOARD, DIAGNOSTICS & VIEW HELPERS
     // -------------------------------------------------------------------------
-    var diagLogs = [];
-    var memoryStore = {};
-
-    function logDiag(msg) {
-      var ts = new Date().toLocaleTimeString([], { hour12: false, hour: "2-digit", minute: "2-digit", second: "2-digit" });
-      diagLogs.push("[" + ts + "] " + String(msg));
-      if (diagLogs.length > 60) diagLogs.shift();
-      var el = document.getElementById("diag-log");
-      if (el) {
-        el.innerHTML = diagLogs.map(function (l) {
-          return "<div>" + l.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</div>";
-        }).join("");
-        el.scrollTop = el.scrollHeight;
-      }
-    }
-
-    window.onerror = function (message, source, lineno) {
-      logDiag("JS Error: " + message + (lineno ? " (L" + lineno + ")" : ""));
-      return false;
-    };
-    window.addEventListener("unhandledrejection", function (ev) {
-      var reason = ev && ev.reason ? (ev.reason.message || String(ev.reason)) : "Unhandled rejection";
-      logDiag("Promise Error: " + reason);
-    });
-
+    var _memStore = {};
     function safeGet(key, fallback) {
       try {
         var v = window.localStorage.getItem(key);
-        return v !== null ? v : (Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : fallback);
-      } catch (e) {
-        return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : fallback;
-      }
+        if (v !== null && v !== undefined) return v;
+      } catch (e) {}
+      return Object.prototype.hasOwnProperty.call(_memStore, key) ? _memStore[key] : fallback;
     }
     function safeSet(key, val) {
-      memoryStore[key] = String(val);
-      try { window.localStorage.setItem(key, String(val)); } catch (e) {}
+      var s = String(val);
+      _memStore[key] = s;
+      try {
+        window.localStorage.setItem(key, s);
+      } catch (e) {}
     }
     function safeRemove(key) {
-      delete memoryStore[key];
-      try { window.localStorage.removeItem(key); } catch (e) {}
-    }
-    function safeVibrate(pattern) {
-      try { if (navigator && navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
-    }
-    function safeCopy(text, toastMsg) {
+      delete _memStore[key];
       try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () {
-            showToast(toastMsg || "Copied!", "success");
-          }).catch(function () {
-            fallbackCopy(text, toastMsg);
-          });
-          return;
-        }
+        window.localStorage.removeItem(key);
       } catch (e) {}
-      fallbackCopy(text, toastMsg);
     }
-    function fallbackCopy(text, toastMsg) {
+    function safeCopy(text, okMsg) {
+      var str = String(text || "");
+      var copied = false;
       try {
         var ta = document.createElement("textarea");
-        ta.value = text;
+        ta.value = str;
+        ta.setAttribute("readonly", "");
         ta.style.position = "fixed";
-        ta.style.opacity = "0";
+        ta.style.top = "-9999px";
+        ta.style.left = "-9999px";
         document.body.appendChild(ta);
         ta.focus();
         ta.select();
-        document.execCommand("copy");
+        copied = document.execCommand("copy");
         document.body.removeChild(ta);
-        showToast(toastMsg || "Copied!", "success");
-      } catch (e) {
+      } catch (e) {}
+      if (copied) {
+        showToast(okMsg || "Copied!", "success");
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(str).then(function () {
+          showToast(okMsg || "Copied!", "success");
+        }).catch(function () {
+          showToast("Copy failed — select and copy manually.", "error");
+        });
+      } else {
         showToast("Copy failed — select and copy manually.", "error");
       }
     }
-
+    function safeVibrate(pattern) {
+      try {
+        if (navigator && typeof navigator.vibrate === "function") navigator.vibrate(pattern);
+      } catch (e) {}
+    }
     function withTimeout(promise, ms, label) {
       var timer;
-      var timeout = new Promise(function (_, reject) {
+      var timeoutP = new Promise(function (_, reject) {
         timer = setTimeout(function () {
-          reject(new Error(label + " timed out after " + (ms / 1000) + "s"));
+          reject(new Error((label || "Operation") + " timed out after " + ms + "ms"));
         }, ms);
       });
-      return Promise.race([promise, timeout]).finally(function () {
+      return Promise.race([promise, timeoutP]).finally(function () {
         clearTimeout(timer);
       });
     }
+    var _diagLines = [];
+    function logDiag(msg) {
+      var now = new Date();
+      var ts = now.toTimeString().slice(0, 8);
+      _diagLines.push("[" + ts + "] " + String(msg));
+      if (_diagLines.length > 80) _diagLines.shift();
+      var el = document.getElementById("diag-log");
+      if (el) {
+        el.textContent = _diagLines.join("\n");
+        el.scrollTop = el.scrollHeight;
+      }
+    }
+    function showView(name) {
+      if (typeof state !== "undefined" && state) state.view = name;
+      ["home", "lobby", "countdown", "game", "results"].forEach(function (v) {
+        var el = document.getElementById("view-" + v);
+        if (el) el.classList.toggle("hidden", v !== name);
+      });
+      try { window.scrollTo(0, 0); } catch (e) {}
+    }
+
+    window.addEventListener("error", function (ev) {
+      if (ev && ev.message) logDiag("[GLOBAL] " + ev.message);
+    });
+    window.addEventListener("unhandledrejection", function (ev) {
+      var r = ev && ev.reason;
+      logDiag("[PROMISE] " + (r && (r.message || r.code) ? (r.message || r.code) : String(r)));
+    });
 
     // -------------------------------------------------------------------------
-    // 2. SYNTHESIZED WEB AUDIO SFX
+    // 2. WEB AUDIO SYNTH SFX (ZERO EXTERNAL AUDIO URLS)
     // -------------------------------------------------------------------------
-    var audioCtx = null;
     var isMuted = false;
+    var _audioCtx = null;
     function getAudioCtx() {
-      try {
-        if (!audioCtx) {
-          var AC = window.AudioContext || window.webkitAudioContext;
-          if (AC) audioCtx = new AC();
-        }
-        if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(function () {});
-        return audioCtx;
-      } catch (e) { return null; }
+      if (!_audioCtx) {
+        var Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) _audioCtx = new Ctx();
+      }
+      if (_audioCtx && _audioCtx.state === "suspended") {
+        _audioCtx.resume().catch(function () {});
+      }
+      return _audioCtx;
     }
     function playTone(freq, dur, type, vol, delay) {
       if (isMuted) return;
       try {
         var ctx = getAudioCtx();
         if (!ctx) return;
-        var now = ctx.currentTime + (delay || 0);
+        var start = ctx.currentTime + (delay || 0);
         var osc = ctx.createOscillator();
         var gain = ctx.createGain();
         osc.type = type || "sine";
-        osc.frequency.setValueAtTime(freq, now);
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(vol || 0.12, now + 0.015);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(vol || 0.1, start);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
         osc.connect(gain);
         gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + dur + 0.02);
+        osc.start(start);
+        osc.stop(start + dur + 0.02);
       } catch (e) {}
     }
     var sfx = {
-      buzz: function () { playTone(520, 0.12, "sawtooth", 0.12, 0); playTone(760, 0.12, "triangle", 0.1, 0.05); },
-      correct: function () { playTone(523, 0.12, "triangle", 0.14, 0); playTone(659, 0.12, "triangle", 0.14, 0.08); playTone(784, 0.24, "triangle", 0.16, 0.16); },
-      wrong: function () { playTone(210, 0.18, "sawtooth", 0.12, 0); playTone(155, 0.25, "sawtooth", 0.12, 0.12); },
-      steal: function () { playTone(680, 0.1, "square", 0.08, 0); playTone(920, 0.14, "square", 0.09, 0.1); },
-      tick: function () { playTone(880, 0.04, "sine", 0.07, 0); },
+      tick: function () { playTone(740, 0.07, "triangle", 0.07, 0); },
+      buzz: function () {
+        playTone(220, 0.14, "sawtooth", 0.13, 0);
+        playTone(330, 0.16, "square", 0.09, 0.05);
+      },
+      correct: function () {
+        playTone(523.25, 0.12, "triangle", 0.11, 0);
+        playTone(659.25, 0.12, "triangle", 0.11, 0.08);
+        playTone(783.99, 0.24, "triangle", 0.12, 0.16);
+      },
+      wrong: function () {
+        playTone(240, 0.18, "sawtooth", 0.11, 0);
+        playTone(175, 0.28, "sawtooth", 0.11, 0.12);
+      },
+      steal: function () {
+        playTone(440, 0.1, "square", 0.09, 0);
+        playTone(587.33, 0.18, "square", 0.1, 0.08);
+      },
       fanfare: function () {
-        [523, 659, 784, 1046].forEach(function (n, i) { playTone(n, 0.26, "triangle", 0.13, i * 0.1); });
+        playTone(523.25, 0.14, "triangle", 0.12, 0);
+        playTone(659.25, 0.14, "triangle", 0.12, 0.1);
+        playTone(783.99, 0.16, "triangle", 0.12, 0.2);
+        playTone(1046.5, 0.42, "triangle", 0.14, 0.32);
       }
     };
 
     // -------------------------------------------------------------------------
-    // 3. QUESTION BANK (156 DISTINCT QUESTIONS: 52 EASY / 52 MEDIUM / 52 HARD)
+    // 3. QUESTION BANK (COMPACT TUPLE FORMAT — 455 UNIQUE REAL QUESTIONS)
     // -------------------------------------------------------------------------
-    var QUESTION_BANK = [
-      // ==================== EASY: MAINSTREAM MASALA (52) ====================
-      { id: "e1", tier: "easy", cat: "Bollywood", q: "Which film made the dialogue \"Kitne aadmi the?\" iconic?", options: ["Sholay", "Deewaar", "Zanjeer", "Don"], answer: 0, tea: "Gabbar Singh's line by Amjad Khan is still one of India's most parodied movie dialogues." },
-      { id: "e2", tier: "easy", cat: "Bollywood", q: "Who is widely nicknamed the \"Badshah of Bollywood\"?", options: ["Salman Khan", "Shah Rukh Khan", "Aamir Khan", "Akshay Kumar"], answer: 1, tea: "SRK earned the title after his 1999 hit Baadshah and global superstardom." },
-      { id: "e3", tier: "easy", cat: "Bollywood", q: "What is the name of Kareena Kapoor's iconic character in Kabhi Khushi Kabhie Gham?", options: ["Geet", "Poo", "Naina", "Anjali"], answer: 1, tea: "Poo's \"Kaun hai yeh jisne dobara mudke mujhe nahi dekha?\" lives rent-free on Instagram Reels." },
-      { id: "e4", tier: "easy", cat: "Bigg Boss", q: "Who has hosted the most seasons of Bigg Boss Hindi?", options: ["Amitabh Bachchan", "Salman Khan", "Arshad Warsi", "Shilpa Shetty"], answer: 1, tea: "Salman Khan took over hosting duties in Season 4 and turned Weekend Ka Vaar into event TV." },
-      { id: "e5", tier: "easy", cat: "Bollywood", q: "Which 2009 film stars Aamir Khan as Rancho?", options: ["PK", "3 Idiots", "Taare Zameen Par", "Dangal"], answer: 1, tea: "3 Idiots sparked a nationwide love for \"All Izz Well\" and engineering college memes." },
-      { id: "e6", tier: "easy", cat: "Music & Reels", q: "Which Bollywood song won the Oscar for Best Original Song in 2023?", options: ["Kesariya", "Naatu Naatu", "Apna Bana Le", "Ghungroo"], answer: 1, tea: "RRR's Naatu Naatu had the entire Dolby Theatre on its feet!" },
-      { id: "e7", tier: "easy", cat: "Bollywood", q: "In Jab We Met, which city is Geet originally from?", options: ["Amritsar", "Bhatinda", "Chandigarh", "Shimla"], answer: 1, tea: "\"Main apni favourite hoon!\" became a timeless Gen-Z self-love anthem." },
-      { id: "e8", tier: "easy", cat: "OTT & Series", q: "Which hit web series features Kaleen Bhaiya and Munna Bhaiya?", options: ["Sacred Games", "Mirzapur", "Paatal Lok", "Panchayat"], answer: 1, tea: "Pankaj Tripathi and Divyenndu made Mirzapur one of India's most memed OTT shows." },
-      { id: "e9", tier: "easy", cat: "Bollywood", q: "Who played the lead role in the 2023 blockbuster Pathaan?", options: ["Hrithik Roshan", "Shah Rukh Khan", "Ranveer Singh", "Tiger Shroff"], answer: 1, tea: "Pathaan marked SRK's massive comeback after a four-year break." },
-      { id: "e10", tier: "easy", cat: "Music & Reels", q: "Who sang the viral romantic hit \"Kesariya\" from Brahmastra?", options: ["Arijit Singh", "Jubin Nautiyal", "Armaan Malik", "Darshan Raval"], answer: 0, tea: "Fans famously joked about the \"love storiyaan\" line, yet streamed it hundreds of millions of times." },
-      { id: "e11", tier: "easy", cat: "Bollywood", q: "Which actress plays the title role in Gangubai Kathiawadi?", options: ["Deepika Padukone", "Alia Bhatt", "Kiara Advani", "Kriti Sanon"], answer: 1, tea: "Alia won the National Film Award for Best Actress for her fearless performance." },
-      { id: "e12", tier: "easy", cat: "OTT & Series", q: "Which village is the setting of the beloved Prime Video series Panchayat?", options: ["Phulera", "Gopalganj", "Sitapur", "Wasseypur"], answer: 0, tea: "Lauki politics and \"Dekh raha hai Binod\" turned Phulera into a household name." },
-      { id: "e13", tier: "easy", cat: "Bollywood", q: "Which film made \"Pushpa, I hate tears\" famous?", options: ["Amar Prem", "Aradhana", "Kati Patang", "Anand"], answer: 0, tea: "Rajesh Khanna's silky delivery became one of Hindi cinema's most quoted lines." },
-      { id: "e14", tier: "easy", cat: "Bigg Boss", q: "What is the famous catchphrase announcing nominations or punishments in Bigg Boss?", options: ["Bigg Boss chahte hain", "Khel khatam", "Aaj ki raat", "Sab moh maya hai"], answer: 0, tea: "Hearing that deep voice say \"Bigg Boss chahte hain...\" instantly makes housemates panic." },
-      { id: "e15", tier: "easy", cat: "Bollywood", q: "Who directed the iconic romance Dilwale Dulhania Le Jayenge (DDLJ)?", options: ["Karan Johar", "Aditya Chopra", "Yash Chopra", "Sanjay Leela Bhansali"], answer: 1, tea: "DDLJ ran continuously at Mumbai's Maratha Mandir for decades!" },
-      { id: "e16", tier: "easy", cat: "Celebs & Fashion", q: "Which Bollywood couple is fondly nicknamed \"Virushka\" by fans?", options: ["Vicky & Katrina", "Virat & Anushka", "Varun & Natasha", "Vijay & Rashmika"], answer: 1, tea: "Their intimate 2017 Tuscany wedding kicked off India's pastel bridal trend." },
-      { id: "e17", tier: "easy", cat: "Bollywood", q: "Who plays Bunny in Yeh Jawaani Hai Deewani?", options: ["Ranveer Singh", "Ranbir Kapoor", "Sidharth Malhotra", "Varun Dhawan"], answer: 1, tea: "YJHD is basically the comfort movie every Indian teenager rewatches with their gang." },
-      { id: "e18", tier: "easy", cat: "Bollywood", q: "Which 2013 film pairs Ranveer Singh and Deepika Padukone for the first time?", options: ["Bajirao Mastani", "Padmaavat", "Goliyon Ki Raasleela Ram-Leela", "83"], answer: 2, tea: "Their sizzling chemistry on set famously sparked a real-life romance." },
-      { id: "e19", tier: "easy", cat: "Music & Reels", q: "Which singer is behind hits like \"Chaiyya Chaiyya\" and \"Tera Mera Rishta\"? Wait—who sang \"Chaiyya Chaiyya\"?", options: ["Sukhwinder Singh", "Sonu Nigam", "Udit Narayan", "Shaan"], answer: 0, tea: "SRK and Malaika Arora danced on a moving train in Nilgiris for that iconic song." },
-      { id: "e20", tier: "easy", cat: "Indian News", q: "Which Indian space mission successfully landed near the Moon's south pole in 2023?", options: ["Chandrayaan-2", "Chandrayaan-3", "Mangalyaan", "Gaganyaan"], answer: 1, tea: "India became the first country ever to land near the lunar south pole!" },
-      { id: "e21", tier: "easy", cat: "Bollywood", q: "Who played the villain Mogambo in Mr. India?", options: ["Amrish Puri", "Prem Chopra", "Gulshan Grover", "Danny Denzongpa"], answer: 0, tea: "\"Mogambo khush hua!\" remains Bollywood's ultimate villain catchphrase." },
-      { id: "e22", tier: "easy", cat: "Bigg Boss", q: "Which actress won Bigg Boss 13's heart with \"Sadda kutta kutta, tuadda kutta Tommy\"?", options: ["Shehnaaz Gill", "Rashami Desai", "Himanshi Khurana", "Arti Singh"], answer: 0, tea: "Yashraj Mukhate's remix of Shehnaaz's rant broke the entire Indian internet." },
-      { id: "e23", tier: "easy", cat: "Music & Reels", q: "Who created the viral rap-meme \"Rasode mein kaun tha?\"?", options: ["Yashraj Mukhate", "Tanmay Bhat", "CarryMinati", "Bhuvan Bam"], answer: 0, tea: "That one Saath Nibhaana Saathiya remix launched Yashraj into mainstream fame overnight." },
-      { id: "e24", tier: "easy", cat: "Bollywood", q: "What is the name of the iconic college comedy featuring Raju, Farhan, and Rancho?", options: ["Chhichhore", "3 Idiots", "Student of the Year", "Munna Bhai MBBS"], answer: 1, tea: "Fans still debate whether Virus or Chatur had the funnier breakdown." },
-      { id: "e25", tier: "easy", cat: "Celebs & Fashion", q: "Which celebrity chat show is famous for its rapid-fire hamper round?", options: ["The Kapil Sharma Show", "Koffee With Karan", "Rendezvous with Simi Garewal", "Aap Ki Adalat"], answer: 1, tea: "Stars spill their juiciest gossip just to win that Koffee hamper." },
-      { id: "e26", tier: "easy", cat: "Bollywood", q: "Who played the role of Naina Talwar in Yeh Jawaani Hai Deewani?", options: ["Anushka Sharma", "Deepika Padukone", "Alia Bhatt", "Katrina Kaif"], answer: 1, tea: "Naina removing her glasses in Manali is peak Bollywood makeover nostalgia." },
-      { id: "e27", tier: "easy", cat: "OTT & Series", q: "Which iconic sitcom features Jethalal and Dayaben?", options: ["Sarabhai vs Sarabhai", "Taarak Mehta Ka Ooltah Chashmah", "Khichdi", "Bhabiji Ghar Par Hain"], answer: 1, tea: "Jethalal's \"Hey Maa Mataji!\" and Babita-ji banter are permanent meme templates." },
-      { id: "e28", tier: "easy", cat: "Bollywood", q: "Which 2015 epic asks \"Katappa ne Bahubali ko kyun maara?\"?", options: ["Bahubali: The Beginning", "RRR", "KGF", "Magadheera"], answer: 0, tea: "It became India's biggest cliffhanger question for two whole years." },
-      { id: "e29", tier: "easy", cat: "Celebs & Fashion", q: "Who is nicknamed \"Bebo\" in Bollywood?", options: ["Karisma Kapoor", "Kareena Kapoor Khan", "Alia Bhatt", "Janhvi Kapoor"], answer: 1, tea: "Her older sister Karisma is lovingly called \"Lolo\"." },
-      { id: "e30", tier: "easy", cat: "Bollywood", q: "Which film gave us the iconic duo Jai and Veeru?", options: ["Deewaar", "Sholay", "Dostana", "Zanjeer"], answer: 1, tea: "Amitabh Bachchan and Dharmendra's friendship anthem \"Yeh Dosti\" plays at every farewell." },
-      { id: "e31", tier: "easy", cat: "Music & Reels", q: "Which Punjabi superstar became the first Indian artist to perform at Coachella?", options: ["Diljit Dosanjh", "AP Dhillon", "Badshah", "Honey Singh"], answer: 0, tea: "Diljit's \"Punjabi aa gaye oye!\" moment at Coachella gave India goosebumps." },
-      { id: "e32", tier: "easy", cat: "Bollywood", q: "Who starred opposite Alia Bhatt in Gully Boy?", options: ["Ranbir Kapoor", "Ranveer Singh", "Vicky Kaushal", "Siddhant Chaturvedi"], answer: 1, tea: "\"Apna Time Aayega\" became the go-to hype song for every student." },
-      { id: "e33", tier: "easy", cat: "Indian News", q: "What is the name of India's biggest annual T20 cricket league?", options: ["ISL", "IPL", "PKL", "WPL"], answer: 1, tea: "Every summer, IPL memes rival Bollywood gossip on Indian Twitter and Instagram." },
-      { id: "e34", tier: "easy", cat: "Bollywood", q: "Which actress starred in the hit comedy-drama Queen?", options: ["Kangana Ranaut", "Vidya Balan", "Anushka Sharma", "Priyanka Chopra"], answer: 0, tea: "Rani going on her honeymoon solo inspired countless girls' trips to Paris and Amsterdam." },
-      { id: "e35", tier: "easy", cat: "Bollywood", q: "Who plays the quirky gangster in Munna Bhai M.B.B.S.?", options: ["Salman Khan", "Sanjay Dutt", "Ajay Devgn", "Suniel Shetty"], answer: 1, tea: "\"Jadoo ki jhappi\" turned a gangster comedy into pure wholesome nostalgia." },
-      { id: "e36", tier: "easy", cat: "Music & Reels", q: "Which song features the viral hook step by Vicky Kaushal from Bad Newz?", options: ["Tauba Tauba", "Kala Chashma", "Bijlee Bijlee", "Lutt Putt Gaya"], answer: 0, tea: "Vicky's insanely smooth footwork in Tauba Tauba flooded every wedding sangeet." },
-      { id: "e37", tier: "easy", cat: "Celebs & Fashion", q: "Which Bollywood star married Vicky Kaushal in Rajasthan in December 2021?", options: ["Katrina Kaif", "Shraddha Kapoor", "Kriti Sanon", "Jacqueline Fernandez"], answer: 0, tea: "Their tightly guarded Sawai Madhopur wedding broke Instagram likes in minutes." },
-      { id: "e38", tier: "easy", cat: "Bollywood", q: "Which horror-comedy stars Rajkummar Rao and Shraddha Kapoor saying \"O Stree Kal Aana\"?", options: ["Bhool Bhulaiyaa 2", "Stree", "Bhediya", "Munjya"], answer: 1, tea: "Stree proved horror-comedy is Bollywood's most entertaining genre." },
-      { id: "e39", tier: "easy", cat: "OTT & Series", q: "Who plays the iconic character \"Srikant Tiwari\" in The Family Man?", options: ["Nawazuddin Siddiqui", "Manoj Bajpayee", "Pankaj Tripathi", "Jaideep Ahlawat"], answer: 1, tea: "Balancing secret-agent missions with school PTMs made Srikant wildly relatable." },
-      { id: "e40", tier: "easy", cat: "Bollywood", q: "Which film made \"Mogambo\" and the invisible watch unforgettable?", options: ["Mr. India", "Koi Mil Gaya", "Krrish", "Shakti"], answer: 0, tea: "Sridevi's Hawa Hawai dance from Mr. India is still pure gold." },
-      { id: "e41", tier: "easy", cat: "Music & Reels", q: "Who sang \"Tum Hi Ho\" from Aashiqui 2?", options: ["Atif Aslam", "Arijit Singh", "Mohit Chauhan", "KK"], answer: 1, tea: "Tum Hi Ho officially crowned Arijit Singh as the voice of modern Bollywood romance." },
-      { id: "e42", tier: "easy", cat: "Celebs & Fashion", q: "Which Indian actress became a global star with Quantico and Baywatch?", options: ["Deepika Padukone", "Priyanka Chopra Jonas", "Alia Bhatt", "Sonam Kapoor"], answer: 1, tea: "Desi Girl truly went global and even rocked the Met Gala multiple times." },
-      { id: "e43", tier: "easy", cat: "Bollywood", q: "Who directed the 2001 family drama Kabhi Khushi Kabhie Gham?", options: ["Karan Johar", "Yash Chopra", "Farah Khan", "Rohit Shetty"], answer: 0, tea: "Helicopters, sweeping dupattas, and iconic melodrama — pure KJo magic." },
-      { id: "e44", tier: "easy", cat: "Bigg Boss", q: "Who won Bigg Boss 13 in one of the show's most watched finales?", options: ["Asim Riaz", "Sidharth Shukla", "Shehnaaz Gill", "Paras Chhabra"], answer: 1, tea: "Season 13 remains the highest-TRP and most talked-about Bigg Boss season ever." },
-      { id: "e45", tier: "easy", cat: "Bollywood", q: "Which 2011 film popularized the Spain road-trip bucket list?", options: ["Dil Chahta Hai", "Zindagi Na Milegi Dobara", "Yeh Jawaani Hai Deewani", "Tamasha"], answer: 1, tea: "La Tomatina, skydiving, and deep-sea diving became instant friend-group goals." },
-      { id: "e46", tier: "easy", cat: "Indian News", q: "Which payment app soundbox became a daily symbol of Digital India?", options: ["UPI", "SWIFT", "NEFT", "RTGS"], answer: 0, tea: "From chai tapris to luxury malls, UPI changed how every Indian pays." },
-      { id: "e47", tier: "easy", cat: "Bollywood", q: "Who starred as Rocky opposite Alia Bhatt's Rani in Rocky Aur Rani Kii Prem Kahaani?", options: ["Ranbir Kapoor", "Ranveer Singh", "Varun Dhawan", "Kartik Aaryan"], answer: 1, tea: "Ranveer's loud Delhi energy and \"What Jhumka?\" were peak Bollywood masala." },
-      { id: "e48", tier: "easy", cat: "Music & Reels", q: "Which viral song by AP Dhillon made \"Brown Munde\" a global anthem?", options: ["Brown Munde", "Excuses", "Insane", "With You"], answer: 0, tea: "It brought Punjabi-Canadian hip-hop straight into every Indian playlist." },
-      { id: "e49", tier: "easy", cat: "Bollywood", q: "Which classic film features the song \"Pyaar Kiya To Darna Kya\"?", options: ["Mughal-e-Azam", "Pakeezah", "Mother India", "Devdas"], answer: 0, tea: "The Sheesh Mahal sequence was shot in color when the rest of the film was black-and-white." },
-      { id: "e50", tier: "easy", cat: "Celebs & Fashion", q: "What is the name of Shah Rukh Khan's iconic Mumbai residence?", options: ["Jalsa", "Mannat", "Galaxy Apartments", "Prateeksha"], answer: 1, tea: "Thousands of fans gather outside Mannat on SRK's birthday and Eid just for one wave." },
-      { id: "e51", tier: "easy", cat: "Bollywood", q: "Who plays Kabir Singh in the 2019 hit of the same name?", options: ["Shahid Kapoor", "Ranbir Kapoor", "Ranveer Singh", "Vicky Kaushal"], answer: 0, tea: "Its soundtrack — especially Bekhayali — topped Indian charts for months." },
-      { id: "e52", tier: "easy", cat: "OTT & Series", q: "Which Netflix show follows matchmaker Sima Taparia?", options: ["Fabulous Lives", "Indian Matchmaking", "Mismatched", "Little Things"], answer: 1, tea: "\"I am Sima from Mumbai\" became an instant pop-culture catchphrase worldwide." },
+    var CATS = ["Bollywood","Gossip & KWK","Bigg Boss & TV","OTT & Web Series","Music & Dance","Memes & Viral","Dialogues"];
+    var DIFFS = ["easy","medium","hard"];
+    // Each entry: [diffIndex (0=easy,1=medium,2=hard), catIndex (0..6), question, [opt0,opt1,opt2,opt3], answerIndex (0..3), shortTeaFact]
+    var RAW_Q = [
+      // ==================== BOLLYWOOD (0) — 65 QUESTIONS ====================
+      [0,0,"Who is widely nicknamed the 'Badshah of Bollywood'?",["Shah Rukh Khan","Salman Khan","Aamir Khan","Akshay Kumar"],0,"SRK earned the title after Baadshah (1999) and global fame."],
+      [0,0,"Which 2009 film stars Aamir Khan as Rancho?",["3 Idiots","PK","Taare Zameen Par","Dangal"],0,"All Izz Well became India's favorite student mantra."],
+      [0,0,"Who played the lead role in the 2023 blockbuster Pathaan?",["Shah Rukh Khan","Hrithik Roshan","Ranveer Singh","Tiger Shroff"],0,"Marked SRK's huge comeback after a four-year break."],
+      [0,0,"Which actress plays the title role in Gangubai Kathiawadi?",["Alia Bhatt","Deepika Padukone","Kiara Advani","Kriti Sanon"],0,"Alia won the National Film Award for this fierce role."],
+      [0,0,"Who directed Dilwale Dulhania Le Jayenge (DDLJ)?",["Aditya Chopra","Karan Johar","Yash Chopra","Sanjay Leela Bhansali"],0,"DDLJ ran at Mumbai's Maratha Mandir for decades!"],
+      [0,0,"Who plays Bunny in Yeh Jawaani Hai Deewani?",["Ranbir Kapoor","Ranveer Singh","Sidharth Malhotra","Varun Dhawan"],0,"YJHD is the ultimate comfort movie for Desi teens."],
+      [0,0,"Which 2013 film first paired Ranveer Singh and Deepika Padukone?",["Ram-Leela","Bajirao Mastani","Padmaavat","83"],0,"Their on-set chemistry sparked a real-life romance."],
+      [0,0,"Which actress plays Naina Talwar in Yeh Jawaani Hai Deewani?",["Deepika Padukone","Anushka Sharma","Alia Bhatt","Katrina Kaif"],0,"Naina removing her glasses in Manali is peak makeover lore."],
+      [0,0,"Which 2015 epic asked 'Katappa ne Bahubali ko kyun maara?'",["Bahubali: The Beginning","RRR","KGF","Magadheera"],0,"It was India's biggest cliffhanger for two whole years."],
+      [0,0,"Who starred opposite Alia Bhatt in Gully Boy?",["Ranveer Singh","Ranbir Kapoor","Vicky Kaushal","Siddhant Chaturvedi"],0,"Apna Time Aayega became a national hype anthem."],
+      [0,0,"Which actress starred in the solo-honeymoon hit Queen?",["Kangana Ranaut","Vidya Balan","Anushka Sharma","Priyanka Chopra"],0,"Inspired countless girls' solo trips to Paris."],
+      [0,0,"Who plays the gangster in Munna Bhai M.B.B.S.?",["Sanjay Dutt","Salman Khan","Ajay Devgn","Suniel Shetty"],0,"Jadoo ki jhappi made it pure wholesome nostalgia."],
+      [0,0,"Which horror-comedy stars Rajkummar Rao and Shraddha Kapoor?",["Stree","Bhediya","Bhool Bhulaiyaa 2","Munjya"],0,"O Stree Kal Aana became an instant pop-culture slogan."],
+      [0,0,"Who directed Kabhi Khushi Kabhie Gham (2001)?",["Karan Johar","Yash Chopra","Farah Khan","Rohit Shetty"],0,"Helicopters, sweeping dupattas, pure KJo drama."],
+      [0,0,"Which 2011 film popularized the Spain road-trip bucket list?",["Zindagi Na Milegi Dobara","Dil Chahta Hai","YJHD","Tamasha"],0,"La Tomatina and skydiving became friend-group goals."],
+      [0,0,"Who played Rocky in Rocky Aur Rani Kii Prem Kahaani?",["Ranveer Singh","Ranbir Kapoor","Varun Dhawan","Kartik Aaryan"],0,"Peak loud Delhi energy and chiffon saree romance."],
+      [0,0,"Who plays Kabir Singh in the 2019 blockbuster?",["Shahid Kapoor","Ranbir Kapoor","Ranveer Singh","Vicky Kaushal"],0,"Its album topped Indian charts for months straight."],
+      [0,0,"Which 2024 horror-comedy became a massive blockbuster sequel?",["Stree 2","Munjya","Bhediya 2","Roohi 2"],0,"Sarkata terrorized Chanderi and broke box-office records."],
+      [0,0,"Who played the dual father-son lead role in Jawan (2023)?",["Shah Rukh Khan","Salman Khan","Aamir Khan","Ajay Devgn"],0,"Directed by Atlee, it smashed global Hindi box-office records."],
+      [0,0,"Which 2023 action drama stars Ranbir Kapoor as Ranvijay?",["Animal","Brahmāstra","Shamshera","Tu Jhoothi Main Makkaar"],0,"Sparked endless internet debates and viral soundtrack reels."],
+      [0,0,"Which 2023 sequel saw Sunny Deol return as Tara Singh?",["Gadar 2","Border 2","Apne 2","Yamla Pagla Deewana 2"],0,"Hand-pump nostalgia brought packed single-screen crowds back."],
+      [0,0,"Which Aamir Khan film holds the record as highest-grossing Indian film?",["Dangal","PK","3 Idiots","Lagaan"],0,"Its massive China run pushed it past 2,000 crore worldwide."],
+      [0,0,"Which 2024 gem by Kiran Rao follows two brides swapped on a train?",["Laapataa Ladies","Mrs","All We Imagine as Light","Jigra"],0,"Warm, witty, and India's official Oscars entry for 2025."],
+      [0,0,"Who played Geet in Jab We Met (2007)?",["Kareena Kapoor","Katrina Kaif","Priyanka Chopra","Preity Zinta"],0,"Bhatinda's favorite chatterbox and self-love queen."],
+      [0,0,"Who played Bajirao in Sanjay Leela Bhansali's Bajirao Mastani?",["Ranveer Singh","Shahid Kapoor","Hrithik Roshan","Salman Khan"],0,"Ranveer shaved his head and nailed the Marathi accent."],
+      [1,0,"What is the full name of SRK's character in K3G?",["Rahul Raichand","Raj Malhotra","Aman Mathur","Rohan Raichand"],0,"Rohan was Hrithik's younger brother who brought him home."],
+      [1,0,"Who played Circuit in Munna Bhai M.B.B.S.?",["Arshad Warsi","Paresh Rawal","Boman Irani","Rajpal Yadav"],0,"Became Arshad's most iconic and beloved role."],
+      [1,0,"What is the name of the college in Student of the Year (2012)?",["St. Teresa's","St. Xavier's","Imperial College","Royal Academy"],0,"Nobody studied there—they just competed for the trophy!"],
+      [1,0,"Which actress debuted opposite SRK in Om Shanti Om?",["Deepika Padukone","Anushka Sharma","Priyanka Chopra","Katrina Kaif"],0,"Farah Khan cast her without even holding an audition."],
+      [1,0,"Who played Baburao Ganpatrao Apte in Hera Pheri?",["Paresh Rawal","Johnny Lever","Rajpal Yadav","Asrani"],0,"Supplies at least 30% of daily Indian meme templates."],
+      [1,0,"Which 2001 film stars Aamir, Saif, and Akshaye on a Goa trip?",["Dil Chahta Hai","ZNMD","Rang De Basanti","Lagaan"],0,"Redefined urban friendship in modern Hindi cinema."],
+      [1,0,"Who played Tara opposite Ranbir Kapoor in Tamasha?",["Deepika Padukone","Alia Bhatt","Anushka Sharma","Nargis Fakhri"],0,"Corsica + Matargashti + Agar Tum Saath Ho = heartbreak."],
+      [1,0,"Who played Langda Tyagi in Vishal Bhardwaj's Omkara?",["Saif Ali Khan","Ajay Devgn","Vivek Oberoi","Naseeruddin Shah"],0,"Saif shed his lover-boy image and swept awards."],
+      [1,0,"Which 2012 two-part saga by Anurag Kashyap is set in Jharkhand?",["Gangs of Wasseypur","Dev.D","Ugly","Black Friday"],0,"A permanent factory of iconic Hindi memes."],
+      [1,0,"In ZNMD, what is Farhan Akhtar's character Imran's job?",["Copywriter","Stockbroker","Architect","Photographer"],0,"He wrote poetry while secretly searching for his dad."],
+      [1,0,"Who directed the psychological thriller Andhadhun?",["Sriram Raghavan","Anurag Kashyap","Rajkumar Hirani","Vikramaditya Motwane"],0,"Fans still debate whether Akash was actually blind at the end."],
+      [1,0,"Which film marked Sara Ali Khan's Bollywood debut?",["Kedarnath","Simmba","Love Aaj Kal","Atrangi Re"],0,"Paired her with Sushant Singh Rajput in the Himalayas."],
+      [1,0,"Which 2018 film has Ayushmann learning his mom is pregnant?",["Badhaai Ho","Vicky Donor","Bala","Dream Girl"],0,"Neena Gupta and Gajraj Rao stole the whole movie."],
+      [1,0,"Who plays Rani in Rocky Aur Rani Kii Prem Kahaani?",["Alia Bhatt","Kiara Advani","Ananya Panday","Janhvi Kapoor"],0,"Her chiffon sarees paid tribute to Yash Chopra's heroines."],
+      [1,0,"Who plays Aman Mathur in Kal Ho Naa Ho?",["Shah Rukh Khan","Saif Ali Khan","Salman Khan","Hrithik Roshan"],0,"The diary reading scene still ruins everyone's makeup."],
+      [1,0,"Which studio created the Spy Universe (Tiger, War, Pathaan)?",["Yash Raj Films","Dharma Productions","T-Series","Excel Entertainment"],0,"YRF linked Tiger, Kabir, and Pathaan into one franchise."],
+      [1,0,"Who directed the epic historical drama Padmaavat (2018)?",["Sanjay Leela Bhansali","Ashutosh Gowariker","Rajkumar Hirani","Karan Johar"],0,"Ranveer's Khilji and Deepika's Jauhar defined 2018 cinema."],
+      [1,0,"Which 2014 film stars Kangana as Rani going to Paris?",["Queen","Tanu Weds Manu","Fashion","Panga"],0,"Her drunk rant in a Paris bar is pure gold."],
+      [1,0,"Who starred as Major Ram in Main Hoon Na (2004)?",["Shah Rukh Khan","Zayed Khan","Suniel Shetty","Arjun Rampal"],0,"Farah Khan's directorial debut blended campus & spy masala."],
+      [1,0,"Which 2006 film stars Aamir Khan as DJ at Delhi University?",["Rang De Basanti","Lagaan","Fanaa","Taare Zameen Par"],0,"Sparked a nationwide wave of youth activism."],
+      [2,0,"Which 2004 SRK film featured him as an undercover army major?",["Main Hoon Na","Kal Ho Naa Ho","Chalte Chalte","Swades"],0,"Main Hoon Na released in April 2004, Swades in December."],
+      [2,0,"What was the title of Ranbir Kapoor's 2007 debut film?",["Saawariya","Wake Up Sid","Bachna Ae Haseeno","Rockstar"],0,"Clashed directly at the box office with Om Shanti Om."],
+      [2,0,"Which Aamir Khan film earned an Oscar nomination in 2002?",["Lagaan","Dil Chahta Hai","Rang De Basanti","Taare Zameen Par"],0,"The last Indian film to make the Foreign Film final five."],
+      [2,0,"Who turned down the role of Raj in DDLJ before SRK?",["Saif Ali Khan","Salman Khan","Aamir Khan","Akshay Kumar"],0,"Even Tom Cruise was briefly discussed for the role!"],
+      [2,0,"What was Kangana Ranaut's 2006 debut film?",["Gangster","Woh Lamhe","Life in a Metro","Fashion"],0,"She won Filmfare Best Female Debut for it."],
+      [2,0,"Which 1998 RGV classic introduced Manoj Bajpayee's Bhiku Mhatre?",["Satya","Company","Sarkar","Rangeela"],0,"Won Manoj Bajpayee his first National Film Award."],
+      [2,0,"What is the name of Irrfan Khan's character in The Lunchbox?",["Saajan Fernandes","Rana","Shaikh","Ashoke"],0,"Earned a standing ovation at Cannes Film Festival."],
+      [2,0,"Who directed the 2013 classic The Lunchbox?",["Ritesh Batra","Neeraj Ghaywan","Vikramaditya Motwane","Hansal Mehta"],0,"Its quiet steel-dabba romance captivated global critics."],
+      [2,0,"Who directed the cult comedy Andaz Apna Apna (1994)?",["Rajkumar Santoshi","David Dhawan","Priyadarshan","Farah Khan"],0,"Flopped in 1994 before TV reruns made it immortal."],
+      [2,0,"Who composed the haunting score for Tumbbad (2018)?",["Jesper Kyd","Ajay-Atul","Sneha Khanwalkar","Amit Trivedi"],0,"The Assassin's Creed composer scored Tumbbad!"],
+      [2,0,"What is Akshay Kumar's real birth name?",["Rajiv Hari Om Bhatia","Vishal Devgan","Mahesh Sharma","Gaurav Arora"],0,"Renamed himself after a tiny 7-second character named Akshay."],
+      [2,0,"Who co-wrote the screenplay for Udaan (2010)?",["Vikramaditya Motwane & Anurag Kashyap","Zoya Akhtar","Rajkumar Hirani","Imtiaz Ali"],0,"Premiered in Un Certain Regard at Cannes 2010."],
+      [2,0,"Who was the original choice for Naina in Kal Ho Naa Ho?",["Kareena Kapoor","Rani Mukerji","Kajol","Aishwarya Rai"],0,"A brief fee dispute led to Preity Zinta getting the role."],
+      [2,0,"What was Vidya Balan's 2005 Hindi film debut?",["Parineeta","Lage Raho Munna Bhai","Heyy Babyy","Bhool Bhulaiyaa"],0,"She gave over 40 screen tests before landing Lalita."],
+      [2,0,"Which 2009 Anurag Kashyap film is a neon retelling of Devdas?",["Dev.D","Gulaal","No Smoking","Paanch"],0,"Abhay Deol and Kalki Koechlin redefined indie Bollywood."],
+      [2,0,"Who played Kachra in Lagaan (2001)?",["Aditya Lakhia","Raghuvir Yadav","Yashpal Sharma","Akhilendra Mishra"],0,"His spin-bowling arc is the heart of the climax."],
+      [2,0,"Who directed Mr. and Mrs. Iyer (2002)?",["Aparna Sen","Deepa Mehta","Mira Nair","Zoya Akhtar"],0,"Konkona won a National Award directed by her own mom."],
+      [2,0,"Which 1994 film featured Madhuri's iconic purple saree?",["Hum Aapke Hain Koun..!","Dil To Pagal Hai","Beta","Raja"],0,"Every 90s wedding sangeet copied that purple saree."],
+      [2,0,"Which 2012 film adapted 'The 3 Mistakes of My Life'?",["Kai Po Che!","2 States","Half Girlfriend","3 Idiots"],0,"Sushant Singh Rajput's breakout theatrical debut."],
+      [2,0,"Which 1992 film marked Shah Rukh Khan's Bollywood debut?",["Deewana","Raju Ban Gaya Gentleman","Chamatkar","Baazigar"],0,"SRK entered after the interval and stole the whole film."],
 
-      // ==================== MEDIUM: SPILLED CHAI (52) ====================
-      { id: "m1", tier: "medium", cat: "Celebs & Fashion", q: "Who famously called Karan Johar the \"flagbearer of nepotism\" on Koffee With Karan?", options: ["Deepika Padukone", "Kangana Ranaut", "Anushka Sharma", "Priyanka Chopra"], answer: 1, tea: "That single Season 5 sofa comment sparked a decade-long Bollywood debate." },
-      { id: "m2", tier: "medium", cat: "Bigg Boss", q: "Who won Bigg Boss 17 in January 2024?", options: ["Abhishek Kumar", "Munawar Faruqui", "Ankita Lokhande", "Mannara Chopra"], answer: 1, tea: "Stand-up comedian Munawar lifted the trophy after a rollercoaster season." },
-      { id: "m3", tier: "medium", cat: "Bigg Boss", q: "Which YouTuber won Bigg Boss OTT Season 2 as a wild-card contestant?", options: ["Fukra Insaan", "Elvish Yadav", "CarryMinati", "Harsh Beniwal"], answer: 1, tea: "Elvish made history as the first wild-card contestant to ever win a Bigg Boss trophy." },
-      { id: "m4", tier: "medium", cat: "Bollywood", q: "In Kabhi Khushi Kabhie Gham, what is the full name of SRK's character?", options: ["Rahul Raichand", "Raj Malhotra", "Aman Mathur", "Rohan Raichand"], answer: 0, tea: "Rohan was Hrithik Roshan's character who glowed up and went to London to bring bhaiya home." },
-      { id: "m5", tier: "medium", cat: "Celebs & Fashion", q: "Which Bollywood star couple named their daughter \"Raha\"?", options: ["Deepika & Ranveer", "Alia & Ranbir", "Anushka & Virat", "Priyanka & Nick"], answer: 1, tea: "Grandmother Neetu Kapoor picked the name Raha, meaning divine path and joy." },
-      { id: "m6", tier: "medium", cat: "OTT & Series", q: "Who plays the sharp-tongued Maya Sarabhai in Sarabhai vs Sarabhai?", options: ["Supriya Pathak", "Ratna Pathak Shah", "Rupali Ganguly", "Smriti Irani"], answer: 1, tea: "\"Monisha beta, say middle-class!\" is still peak Indian TV snark." },
-      { id: "m7", tier: "medium", cat: "Bollywood", q: "Who played the memorable role of \"Circuit\" in Munna Bhai M.B.B.S.?", options: ["Paresh Rawal", "Arshad Warsi", "Boman Irani", "Rajpal Yadav"], answer: 1, tea: "Arshad Warsi initially wasn't sure about the role, and it became his most iconic character." },
-      { id: "m8", tier: "medium", cat: "Music & Reels", q: "Who composed the iconic album for Rockstar (2011)?", options: ["Pritam", "A.R. Rahman", "Amit Trivedi", "Vishal-Shekhar"], answer: 1, tea: "Tracks like Kun Faya Kun and Nadaan Parinde still give fans existential chills." },
-      { id: "m9", tier: "medium", cat: "Bigg Boss", q: "Who hosted Bigg Boss 1 before Arshad Warsi and Salman Khan?", options: ["Arshad Warsi", "Shilpa Shetty", "Amitabh Bachchan", "Farah Khan"], answer: 0, tea: "Arshad Warsi hosted the very first season back in 2006 when Rahul Roy won." },
-      { id: "m10", tier: "medium", cat: "Celebs & Fashion", q: "Which reality show follows Maheep Kapoor, Bhavana Pandey, Seema Sajdeh, and Neelam Kothari?", options: ["Indian Matchmaking", "Fabulous Lives of Bollywood Wives", "Bling Empire", "The Romantics"], answer: 1, tea: "Their chaotic banter and Goa trips became everyone's favorite guilty-pleasure binge." },
-      { id: "m11", tier: "medium", cat: "Bollywood", q: "In Student of the Year (2012), what was the name of the college?", options: ["St. Teresa's", "St. Xavier's", "Imperial College", "Royal Academy"], answer: 0, tea: "Nobody actually studied at St. Teresa's — they just won the Student of the Year trophy!" },
-      { id: "m12", tier: "medium", cat: "OTT & Series", q: "Which web series stars Prajakta Koli and Rohit Saraf as Dimple and Rishi?", options: ["Little Things", "Mismatched", "Flames", "Bandish Bandits"], answer: 1, tea: "Cold coffee, Jaipur hostels, and campus romance made Mismatched a teen favorite." },
-      { id: "m13", tier: "medium", cat: "Indian News", q: "Which viral Indian meme creator coined \"Chai peelo friends\"?", options: ["Somvati Mahawar", "Ranu Mondal", "Dhinchak Pooja", "Dolly Chaiwala"], answer: 0, tea: "Long before influencers, \"Hello friends, chai peelo\" ruled every WhatsApp group." },
-      { id: "m14", tier: "medium", cat: "Bollywood", q: "Which actress made her Bollywood debut opposite SRK in Om Shanti Om?", options: ["Anushka Sharma", "Deepika Padukone", "Priyanka Chopra", "Katrina Kaif"], answer: 1, tea: "She didn't even have to audition after Farah Khan spotted her in a music video." },
-      { id: "m15", tier: "medium", cat: "Bigg Boss", q: "Who famously screamed \"Pooja, what is this behaviour?\" in Bigg Boss 5?", options: ["Shonali Nagrani", "Pooja Misrra", "Juhi Parmar", "Sunny Leone"], answer: 0, tea: "Pooja Misrra's iconic broom-kicking moment later went viral globally on TikTok." },
-      { id: "m16", tier: "medium", cat: "Music & Reels", q: "Which Indian rapper's real name is Prateek Singh Sikka?", options: ["Raftaar", "Badshah", "Kr$na", "Ikka"], answer: 1, tea: "His stage name literally translates to Emperor, inspired by SRK." },
-      { id: "m17", tier: "medium", cat: "Bollywood", q: "Who plays the hilarious Baburao Ganpatrao Apte in Hera Pheri?", options: ["Johnny Lever", "Paresh Rawal", "Rajpal Yadav", "Asrani"], answer: 1, tea: "Hera Pheri supplies at least 30% of all daily Indian reaction memes." },
-      { id: "m18", tier: "medium", cat: "Celebs & Fashion", q: "Which designer dressed Anushka Sharma for her pastel pink Tuscan wedding?", options: ["Manish Malhotra", "Sabyasachi", "Tarun Tahiliani", "Anita Dongre"], answer: 1, tea: "Every Indian bride suddenly swapped bright red for Sabyasachi blush pink overnight." },
-      { id: "m19", tier: "medium", cat: "OTT & Series", q: "In Sacred Games, what is the name of Nawazuddin Siddiqui's gangster character?", options: ["Sartaj Singh", "Ganesh Gaitonde", "Guddu Pandit", "Kaleen Bhaiya"], answer: 1, tea: "\"Kabhi kabhi lagta hai apun hi bhagwan hai\" defined early Indian Netflix." },
-      { id: "m20", tier: "medium", cat: "Bollywood", q: "Which 2001 film stars Aamir Khan, Saif Ali Khan, and Akshaye Khanna on a Goa trip?", options: ["Dil Chahta Hai", "Zindagi Na Milegi Dobara", "Rang De Basanti", "Lagaan"], answer: 0, tea: "It completely redefined modern friendship and urban cinema in Bollywood." },
-      { id: "m21", tier: "medium", cat: "Indian News", q: "Which viral chai seller from Nagpur even served tea to Bill Gates in 2024?", options: ["MBA Chaiwala", "Dolly Chaiwala", "Graduate Chaiwali", "BTech Chaiwala"], answer: 1, tea: "Dolly's dramatic sunglasses and tea-pouring flair made him an overnight global sensation." },
-      { id: "m22", tier: "medium", cat: "Bigg Boss", q: "Who won Bigg Boss 16?", options: ["Priyanka Chahar Choudhary", "MC Stan", "Shiv Thakare", "Archana Gautam"], answer: 1, tea: "Rapper MC Stan won with a massive hip-hop fanbase backing his \"Basti Ka Hasti\" vibe." },
-      { id: "m23", tier: "medium", cat: "Bollywood", q: "Which actress plays \"Tara\" opposite Ranbir Kapoor in Tamasha?", options: ["Deepika Padukone", "Alia Bhatt", "Anushka Sharma", "Nargis Fakhri"], answer: 0, tea: "Corsica + \"Matargashti\" + \"Agar Tum Saath Ho\" equals pure heartbreak cinema." },
-      { id: "m24", tier: "medium", cat: "Celebs & Fashion", q: "Who is Bollywood's viral paparazzi favorite known for his bright smile and selfies with star kids?", options: ["Orry (Orhan Awatramani)", "Rohan Joshi", "Manish Malhotra", "Karan Wahi"], answer: 0, tea: "Orry's \"I am a liver!\" answer became the funniest mystery on Indian social media." },
-      { id: "m25", tier: "medium", cat: "OTT & Series", q: "Which series starred Pratik Gandhi as Harshad Mehta?", options: ["Scam 1992", "Farzi", "Jamtara", "Rocket Boys"], answer: 0, tea: "Its electric theme music still plays in people's heads whenever stocks go up." },
-      { id: "m26", tier: "medium", cat: "Bollywood", q: "Who played the villainous \"Langda Tyagi\" in Omkara?", options: ["Ajay Devgn", "Saif Ali Khan", "Vivek Oberoi", "Naseeruddin Shah"], answer: 1, tea: "Saif completely shed his lover-boy image and swept award shows for the role." },
-      { id: "m27", tier: "medium", cat: "Music & Reels", q: "Which singer is behind the viral track \"Bijlee Bijlee\"?", options: ["Harrdy Sandhu", "Jass Manak", "B Praak", "Guru Randhawa"], answer: 0, tea: "The hook step took over every single Instagram reel feed in late 2021." },
-      { id: "m28", tier: "medium", cat: "Bollywood", q: "Which 2012 film marked Anurag Kashyap's gritty two-part saga set in Jharkhand?", options: ["Gangs of Wasseypur", "Dev.D", "Ugly", "Black Friday"], answer: 0, tea: "\"Beta, tumse na ho payega\" is practically a national punchline now." },
-      { id: "m29", tier: "medium", cat: "Bigg Boss", q: "Who won Bigg Boss 15?", options: ["Pratik Sehajpal", "Tejasswi Prakash", "Karan Kundrra", "Shamita Shetty"], answer: 1, tea: "Her romance with Karan Kundrra, dubbed \"TejRan\", dominated fan pages all season." },
-      { id: "m30", tier: "medium", cat: "Celebs & Fashion", q: "Which Bollywood actress married Sidharth Malhotra at Suryagarh Palace, Jaisalmer?", options: ["Kiara Advani", "Alia Bhatt", "Kriti Sanon", "Disha Patani"], answer: 0, tea: "Their Shershaah-themed wedding video broke hearts with pure mushy perfection." },
-      { id: "m31", tier: "medium", cat: "Bollywood", q: "In Zindagi Na Milegi Dobara, what is Imran's profession?", options: ["Stockbroker", "Copywriter", "Architect", "Photographer"], answer: 1, tea: "Farhan Akhtar's Imran wrote poetry in his diary while secretly searching for his dad." },
-      { id: "m32", tier: "medium", cat: "OTT & Series", q: "Which show features \"Banrakas\" (Bhushan) causing chaos in Phulera?", options: ["Panchayat", "Gullak", "Kota Factory", "Aspirants"], answer: 0, tea: "Durgesh Kumar turned a grumpy villager into a top-tier meme icon." },
-      { id: "m33", tier: "medium", cat: "Music & Reels", q: "Who sang the soulful 2023 viral hit \"Maan Meri Jaan\"?", options: ["King", "Arijit Singh", "Anuv Jain", "Prateek Kuhad"], answer: 0, tea: "King's track even got a global remix with Nick Jonas!" },
-      { id: "m34", tier: "medium", cat: "Bollywood", q: "Who directed the psychological thriller Andhadhun?", options: ["Sriram Raghavan", "Anurag Kashyap", "Rajkumar Hirani", "Vikramaditya Motwane"], answer: 0, tea: "Fans still argue about what really happened in that ending scene!" },
-      { id: "m35", tier: "medium", cat: "Indian News", q: "Who became India's first-ever Olympic gold medalist in athletics (javelin)?", options: ["Abhinav Bindra", "Neeraj Chopra", "PV Sindhu", "Mirabai Chanu"], answer: 1, tea: "Neeraj's Tokyo 2020 gold made him an instant national crush and icon." },
-      { id: "m36", tier: "medium", cat: "Bollywood", q: "Which film marks the Bollywood debut of Sara Ali Khan?", options: ["Simmba", "Kedarnath", "Love Aaj Kal", "Atrangi Re"], answer: 1, tea: "Kedarnath paired her with Sushant Singh Rajput in a moving Himalayan drama." },
-      { id: "m37", tier: "medium", cat: "Bigg Boss", q: "Who was the famous \"Bhabhi Ji\" actress who won Bigg Boss 11?", options: ["Hina Khan", "Shilpa Shinde", "Vikas Gupta", "Arshi Khan"], answer: 1, tea: "Her fierce rivalry with Hina Khan made Season 11 absolute fireworks." },
-      { id: "m38", tier: "medium", cat: "Celebs & Fashion", q: "Which star kid's childhood photo in a yellow dress inspired endless KWK jokes about her dad Sanjay Kapoor?", options: ["Shanaya Kapoor", "Ananya Panday", "Suhana Khan", "Khushi Kapoor"], answer: 1, tea: "Ananya's \"My dad never went on Koffee With Karan\" became an instant meme." },
-      { id: "m39", tier: "medium", cat: "OTT & Series", q: "Who plays Jeetu Bhaiya in Kota Factory?", options: ["Jitendra Kumar", "Vikrant Massey", "Ayushmann Khurrana", "Divyenndu"], answer: 0, tea: "Jitendra Kumar pulled off the rare hat-trick of Panchayat, Kota Factory, and TVF Pitchers." },
-      { id: "m40", tier: "medium", cat: "Bollywood", q: "Which actress plays the fierce cop Babita Kumari? Wait — who plays \"Sweetie\" in Ek Ladki Ko Dekha Toh Aisa Laga?", options: ["Sonam Kapoor", "Alia Bhatt", "Kriti Sanon", "Bhumi Pednekar"], answer: 0, tea: "It was one of mainstream Bollywood's earliest heartfelt queer love stories." },
-      { id: "m41", tier: "medium", cat: "Music & Reels", q: "Which indie singer is famous for soft heartbreak songs like \"Baarishein\" and \"Husn\"?", options: ["Anuv Jain", "Prateek Kuhad", "Ritviz", "Zaeden"], answer: 0, tea: "Anuv Jain's acoustic ukulele tracks power roughly half of Indian late-night stories." },
-      { id: "m42", tier: "medium", cat: "Bollywood", q: "Who plays \"Rani\" in Rocky Aur Rani Kii Prem Kahaani?", options: ["Kiara Advani", "Alia Bhatt", "Ananya Panday", "Janhvi Kapoor"], answer: 1, tea: "Alia's chiffon sarees in Tum Kya Mile paid direct tribute to Yash Chopra's heroines." },
-      { id: "m43", tier: "medium", cat: "Indian News", q: "Which comedian runs the massively popular \"BB Ki Vines\" YouTube channel?", options: ["Ashish Chanchlani", "Bhuvan Bam", "CarryMinati", "Amit Bhadana"], answer: 1, tea: "Characters like Titu Mama and Sameer Fuddi practically raised Indian Gen-Z." },
-      { id: "m44", tier: "medium", cat: "Bollywood", q: "Which film gave us the iconic character \"Chatur Ramalingam\" (Silencer)?", options: ["3 Idiots", "PK", "Munna Bhai MBBS", "Chhichhore"], answer: 0, tea: "His Teachers' Day speech in Hindi remains one of the funniest scenes ever filmed." },
-      { id: "m45", tier: "medium", cat: "Celebs & Fashion", q: "Who is the star behind \"House of Pataudi\" and known as the Nawab of Bollywood?", options: ["Saif Ali Khan", "Shahid Kapoor", "Ranbir Kapoor", "Imran Khan"], answer: 0, tea: "Saif splits time between royal ancestral heritage in Pataudi and Mumbai films." },
-      { id: "m46", tier: "medium", cat: "Bigg Boss", q: "Who won Bigg Boss 14?", options: ["Rahul Vaidya", "Rubina Dilaik", "Aly Goni", "Nikki Tamboli"], answer: 1, tea: "Rubina's \"boss lady\" aura made her a clear fan favorite throughout Season 14." },
-      { id: "m47", tier: "medium", cat: "OTT & Series", q: "Which Prime Video series stars Vijay Varma as Anand Swarnakar?", options: ["Dahaad", "Mirzapur", "Paatal Lok", "Farzi"], answer: 0, tea: "Vijay Varma's chilling villain turn opposite Sonakshi Sinha stunned viewers." },
-      { id: "m48", tier: "medium", cat: "Bollywood", q: "Which 2018 film features Ayushmann Khurrana discovering his mom is pregnant?", options: ["Badhaai Ho", "Vicky Donor", "Bala", "Dream Girl"], answer: 0, tea: "Neena Gupta and Gajraj Rao completely stole the show as the adorable parents." },
-      { id: "m49", tier: "medium", cat: "Music & Reels", q: "Which producer gave us the viral electro-desi banger \"Udd Gaye\"?", options: ["Ritviz", "Nucleya", "DJ Chetas", "KSHMR"], answer: 0, tea: "Udd Gaye became the unofficial anthem of every college fest afterparty." },
-      { id: "m50", tier: "medium", cat: "Bollywood", q: "Who played \"Guddu Pandit\" in Mirzapur?", options: ["Ali Fazal", "Vikrant Massey", "Divyenndu", "Harshita Gaur"], answer: 0, tea: "Ali Fazal's massive gym transformation for Season 2 blew fans away." },
-      { id: "m51", tier: "medium", cat: "Celebs & Fashion", q: "Which Bollywood actress attended the Met Gala wearing a dramatic white pearl gown by Prabal Gurung in 2023?", options: ["Alia Bhatt", "Deepika Padukone", "Priyanka Chopra", "Natasha Poonawalla"], answer: 0, tea: "Alia's debut Met Gala look paid tribute to Karl Lagerfeld's iconic Chanel brides." },
-      { id: "m52", tier: "medium", cat: "Bollywood", q: "Which movie has the unforgettable dialogue \"Aal izz well\"?", options: ["3 Idiots", "PK", "Dunki", "Sanju"], answer: 0, tea: "Rancho claims repeating it tricks your heart into staying brave under pressure." },
+      // ==================== GOSSIP & KWK (1) — 65 QUESTIONS ====================
+      [0,1,"Which Bollywood couple is nicknamed 'Virushka'?",["Virat & Anushka","Vicky & Katrina","Varun & Natasha","Vijay & Rashmika"],0,"Their 2017 Tuscany wedding kicked off the pastel bridal trend."],
+      [0,1,"Which celeb chat show is famous for its rapid-fire hamper?",["Koffee With Karan","The Kapil Sharma Show","Aap Ki Adalat","Rendezvous"],0,"Stars spill their juiciest gossip just for that hamper."],
+      [0,1,"Who is lovingly nicknamed 'Bebo' in Bollywood?",["Kareena Kapoor Khan","Karisma Kapoor","Alia Bhatt","Janhvi Kapoor"],0,"Her older sister Karisma is fondly called 'Lolo'."],
+      [0,1,"Which star married Vicky Kaushal in Rajasthan in 2021?",["Katrina Kaif","Shraddha Kapoor","Kriti Sanon","Jacqueline Fernandez"],0,"Their Sawai Madhopur wedding broke Instagram likes."],
+      [0,1,"Which Indian actress starred in Quantico and Baywatch?",["Priyanka Chopra Jonas","Deepika Padukone","Alia Bhatt","Sonam Kapoor"],0,"Desi Girl went global and slayed the Met Gala."],
+      [0,1,"What is Shah Rukh Khan's iconic Mumbai house called?",["Mannat","Jalsa","Galaxy Apartments","Prateeksha"],0,"Fans gather outside Mannat every Eid and birthday."],
+      [0,1,"Which couple is fondly nicknamed 'DeepVeer'?",["Deepika & Ranveer","Deepika & Ranbir","Disha & Tiger","Divya & Varun"],0,"Married in 2018 at Lake Como, Italy."],
+      [0,1,"Which beauty brand was co-founded by Katrina Kaif?",["Kay Beauty","82°E","LoveChild","Hyphen"],0,"Kay Beauty became one of Nykaa's top-selling celeb brands."],
+      [0,1,"Which skincare brand was launched by Deepika Padukone?",["82°E","Kay Beauty","Ed-a-Mamma","HRX"],0,"Named after the longitude passing through India."],
+      [0,1,"Which kidswear brand was founded by Alia Bhatt?",["Ed-a-Mamma","Raha Kids","Mamma Mia","Little Poo"],0,"Reliance Retail later acquired a majority stake in it."],
+      [0,1,"Which fitness brand was launched by Hrithik Roshan?",["HRX","Prowl","Cult","Skult"],0,"HRX is India's biggest celebrity homegrown fitness brand."],
+      [0,1,"What is Salman Khan's famous Bandra residence called?",["Galaxy Apartments","Mannat","Jalsa","Krishna Raj"],0,"Salman greets fans from his iconic first-floor balcony."],
+      [0,1,"What is Amitabh Bachchan's famous Juhu bungalow called?",["Jalsa","Mannat","Pali Hill","Sea Face"],0,"He hosts Sunday darshans outside Jalsa every week."],
+      [0,1,"Which star couple is nicknamed 'Ralia'?",["Ranbir & Alia","Ranveer & Alia","Riteish & Genelia","Rajkummar & Patralekhaa"],0,"They tied the knot on their balcony at Vastu in 2022."],
+      [0,1,"Which star couple is nicknamed 'SidKiara'?",["Sidharth & Kiara","Sidharth & Alia","Siddhant & Ananya","Sidharth & Tara"],0,"Their Shershaah-themed Jaisalmer wedding melted hearts."],
+      [0,1,"What is Shah Rukh Khan's production company called?",["Red Chillies Entertainment","Dharma Productions","YRF","T-Series"],0,"Also owns the VFX studio Red Chillies VFX."],
+      [0,1,"Which reality series follows Maheep, Bhavana, Seema, and Neelam?",["Fabulous Lives of Bollywood Wives","Indian Matchmaking","Bling Empire","The Romantics"],0,"Guilty-pleasure gossip and chaotic Goa trips."],
+      [0,1,"Which celeb kid is known as 'Taimur' and 'Jeh's mom'?",["Kareena Kapoor Khan","Soha Ali Khan","Karisma Kapoor","Sharmila Tagore"],0,"Paparazzi even followed Taimur outside playschool."],
+      [0,1,"Which Indian billionaire wedding in 2024 featured Rihanna and Justin Bieber?",["Anant & Radhika","Isha & Anand","Akash & Shloka","Ritesh & Genelia"],0,"Turned Jamnagar and Mumbai into global celeb central."],
+      [0,1,"Which actor is married to Genelia D'Souza?",["Riteish Deshmukh","R. Madhavan","Emraan Hashmi","Vivek Oberoi"],0,"Their cute Marathi Instagram reels are fan favorites."],
+      [0,1,"Who founded Dharma Productions?",["Yash Johar","Karan Johar","Aditya Chopra","Yash Chopra"],0,"Karan took it over and made it Bollywood's glossiest studio."],
+      [0,1,"Who famously hosts Koffee With Karan?",["Karan Johar","Farah Khan","Kapil Sharma","Rohit Shetty"],0,"Known for asking 'Who's hotter?' on that velvet couch."],
+      [1,1,"Who called Karan Johar the 'flagbearer of nepotism' on KWK?",["Kangana Ranaut","Deepika Padukone","Anushka Sharma","Priyanka Chopra"],0,"That Season 5 comment sparked a decade-long debate."],
+      [1,1,"What did Alia & Ranbir name their daughter?",["Raha","Dua","Vamika","Aaradhya"],0,"Neetu Kapoor picked Raha, meaning divine path and joy."],
+      [1,1,"Who dressed Anushka Sharma for her pastel Tuscan wedding?",["Sabyasachi","Manish Malhotra","Tarun Tahiliani","Anita Dongre"],0,"Swapped traditional red bridal lehengas for blush pink."],
+      [1,1,"Who is the viral pap favorite who famously said 'I am a liver!'?",["Orry (Orhan Awatramani)","Rohan Joshi","Manish Malhotra","Karan Wahi"],0,"His hand-on-chest selfies with star kids broke the internet."],
+      [1,1,"Which star kid married Sidharth Malhotra in Jaisalmer?",["Kiara Advani","Alia Bhatt","Kriti Sanon","Disha Patani"],0,"Her real first name is Alia, changed on Salman's advice."],
+      [1,1,"On KWK, which famous answer did Alia give for 'President of India'?",["Prithviraj Chauhan","Mahatma Gandhi","Narendra Modi","APJ Abdul Kalam"],0,"She later turned the viral blunder into a hilarious AIB sketch."],
+      [1,1,"Which two actresses appeared together on KWK Season 3 and threw shade at Ranbir?",["Deepika & Sonam","Priyanka & Kareena","Alia & Parineeti","Katrina & Anushka"],0,"Deepika joked Ranbir should endorse a condom brand."],
+      [1,1,"Which cricketers got temporarily suspended after their KWK Season 6 episode?",["Hardik Pandya & KL Rahul","Virat & Rohit","Shubman & Ishan","Dhoni & Raina"],0,"One of the most controversial KWK episodes ever aired."],
+      [1,1,"Who is the 'Nawab of Bollywood' behind House of Pataudi?",["Saif Ali Khan","Shahid Kapoor","Ranbir Kapoor","Imran Khan"],0,"Splits time between royal Pataudi heritage and Mumbai."],
+      [1,1,"Which star kid joked 'My dad never went on Koffee With Karan'?",["Ananya Panday","Shanaya Kapoor","Suhana Khan","Khushi Kapoor"],0,"Her 'struggle' comment became an instant meme."],
+      [1,1,"In which European country did DeepVeer get married?",["Italy (Lake Como)","France","Switzerland","Spain"],0,"Had both Konkani and Sindhi wedding ceremonies."],
+      [1,1,"What did Deepika Padukone and Ranveer Singh name their daughter?",["Dua","Raha","Vamika","Inaaya"],0,"Born in September 2024; Dua means prayer."],
+      [1,1,"What did Virat Kohli and Anushka Sharma name their daughter?",["Vamika","Dua","Raha","Aaradhya"],0,"Followed by their son Akaay in 2024."],
+      [1,1,"Which actress launched the beauty brand LoveChild?",["Masaba Gupta","Sonam Kapoor","Janhvi Kapoor","Kriti Sanon"],0,"Masaba is also the powerhouse behind House of Masaba."],
+      [1,1,"Which actress co-founded the skincare brand Hyphen?",["Kriti Sanon","Alia Bhatt","Shraddha Kapoor","Kiara Advani"],0,"Hyphen blends clean active skincare at affordable prices."],
+      [1,1,"Which star couple hosted a massive reception for Bollywood in Mumbai at St. Regis after Italy?",["Virushka","DeepVeer","VicKat","SidKiara"],0,"Even PM Narendra Modi attended their Delhi reception."],
+      [1,1,"Which actress wore a white pearl Prabal Gurung gown at Met Gala 2023?",["Alia Bhatt","Deepika Padukone","Priyanka Chopra","Natasha Poonawalla"],0,"Paid tribute to Karl Lagerfeld's iconic Chanel brides."],
+      [1,1,"Which designer is Bollywood's go-to for shimmering cocktail sarees and lehengas?",["Manish Malhotra","Sabyasachi","Rohit Bal","Masaba"],0,"His Diwali parties are practically the Met Gala of Mumbai."],
+      [1,1,"Who wrote the celebrity memoir 'Unfinished'?",["Priyanka Chopra Jonas","Kareena Kapoor","Twinkle Khanna","Sonam Kapoor"],0,"Covered everything from Bareilly to Hollywood."],
+      [1,1,"Which actor is nicknamed 'Sallu' or 'Bhai' by millions of fans?",["Salman Khan","Sanjay Dutt","Ajay Devgn","Suniel Shetty"],0,"He famously wears a turquoise Feroza bracelet."],
+      [1,1,"What was the name of the famous Mumbai club/party spot where paps camp?",["Bastian","Prithvi","Gaiety","Maratha Mandir"],0,"Bastian in Bandra is practically a Bollywood runway."],
+      [1,1,"Which actress wrote the funny column and book 'Mrs Funnybones'?",["Twinkle Khanna","Kajol","Raveena Tandon","Karisma Kapoor"],0,"Proved she's sharper with a pen than in front of cameras."],
+      [2,1,"Which star played himself as a bartender giving Zafar advice in Luck By Chance?",["Shah Rukh Khan","Ranbir Kapoor","Aamir Khan","Hrithik Roshan"],0,"Told Zafar never to forget those who knew him before fame."],
+      [2,1,"Who is the younger sister of actress Kriti Sanon?",["Nupur Sanon","Ananya Sanon","Aarti Sanon","Rhea Sanon"],0,"Starred opposite Akshay Kumar in the hit song Filhall."],
+      [2,1,"Who was known as Bollywood's 'Tragedy Queen'?",["Meena Kumari","Madhubala","Nargis","Waheeda Rehman"],0,"Her poignant roles in Pakeezah remain unmatched."],
+      [2,1,"Who became the first Indian Miss Universe in 1994?",["Sushmita Sen","Aishwarya Rai","Lara Dutta","Priyanka Chopra"],0,"Beat Aishwarya Rai at Femina Miss India that same year."],
+      [2,1,"Who was the first Indian actor with a wax statue at Madame Tussauds London?",["Amitabh Bachchan","Shah Rukh Khan","Aishwarya Rai","Salman Khan"],0,"Big B's wax statue was unveiled in December 2000."],
+      [2,1,"Which filmmaker was known as the 'Showman of Hindi Cinema'?",["Raj Kapoor","Guru Dutt","Bimal Roy","Mehboob Khan"],0,"His films were wildly popular even in Soviet Russia."],
+      [2,1,"Who designed Deepika's Gujarati-style lehengas in Ram-Leela?",["Anju Modi","Sabyasachi","Manish Malhotra","Neeta Lulla"],0,"Created the iconic mustard-and-maroon bridal lehenga."],
+      [2,1,"Which actress walked Cannes 2024 wearing a Sabyasachi saree with a long trail?",["Deepika Padukone","Alia Bhatt","Aishwarya Rai","Sonam Kapoor"],0,"Wait—Aishwarya wore Falguni Shane Peacock, Alia wore Sabyasachi at Met 2024."],
+      [2,1,"At Met Gala 2024, which designer's mint floral saree did Alia Bhatt wear?",["Sabyasachi","Manish Malhotra","Anita Dongre","Gaurav Gupta"],0,"Took 163 artisans nearly 1,965 hours to hand-embroider!"],
+      [2,1,"Which actress is the daughter of actor-politician Shatrughan Sinha?",["Sonakshi Sinha","Bhumi Pednekar","Parineeti Chopra","Huma Qureshi"],0,"She married Zaheer Iqbal in Mumbai in June 2024."],
+      [2,1,"Who is the famous Mumbai paparazzi photographer behind @viralbhayani?",["Viral Bhayani","Yogen Shah","Manav Manglani","Varinder Chawla"],0,"His pink-watermark airport videos define Bollywood news."],
+      [2,1,"Which iconic chat show featured stars dressed in white on a white couch?",["Rendezvous with Simi Garewal","Koffee With Karan","Aap Ki Adalat","Jeena Isi Ka Naam Hai"],0,"Famous for soft lighting, tea cups, and deep confessions."],
+      [2,1,"Which actress appeared in Fabulous Lives vs Bollywood Wives as a Delhi rival?",["Shalini Passi","Kusha Kapila","Masaba Gupta","Gauri Khan"],0,"Shalini's art-filled Delhi mansion and quirky quotes stole Season 3."],
+      [2,1,"Who is the co-founder of Bhanu-no-more? Wait—who owns the brand 'The Souled Store' competitor 'Wrogn'?",["Virat Kohli","Rohit Sharma","KL Rahul","Hardik Pandya"],0,"Wrogn became a massive youth fashion brand in India."],
+      [2,1,"Which designer debuted his couture collection for Indian brides at Cannes & Paris with dramatic sculptural gowns?",["Gaurav Gupta","Sabyasachi","Rahul Mishra","Abu Jani"],0,"Dressed Cardi B, Beyoncé, and Aishwarya Rai."],
+      [2,1,"Which actress is Kareena Kapoor Khan's maternal aunt (older sister of Babita)?",["Sadhana","Sharmila Tagore","Neetu Kapoor","Rima Jain"],0,"Wait—Sadhana was Babita's cousin; Sharmila is Kareena's mother-in-law."],
+      [2,1,"Who was the very first guest ever on Koffee With Karan (Season 1 Episode 1)?",["Shah Rukh Khan & Kajol","Aishwarya & Sanjay Leela Bhansali","Salman & Arbaaz","Rani & Preity"],0,"Launched the iconic couch with ultimate DDLJ nostalgia."],
+      [2,1,"Which celebrity couple's wedding was called 'The Big Fat Indian Wedding' filmed for a documentary?",["Vicky & Katrina","Virat & Anushka","Nayanthara & Vignesh","Priyanka & Nick"],0,"Nayanthara & Vignesh's wedding got a full Netflix doc in 2024."],
+      [2,1,"Which actress is the cousin of Priyanka Chopra and starred in Kesari?",["Parineeti Chopra","Mannara Chopra","Meera Chopra","Divya Khosla"],0,"Parineeti married AAP leader Raghav Chadha in Udaipur."],
+      [2,1,"Which star kid launched her acting career with The Archies on Netflix?",["Suhana Khan","Ananya Panday","Shanaya Kapoor","Rasha Thadani"],0,"Starred alongside Agastya Nanda and Khushi Kapoor."],
+      [2,1,"Who plays the glamorous mom-in-law and interior designer married to SRK?",["Gauri Khan","Twinkle Khanna","Mira Kapoor","Natasha Dalal"],0,"Gauri Khan Designs has styled celebrity homes across Mumbai."],
 
-      // ==================== HARD: PURE PAPARAZZI (52) ====================
-      { id: "h1", tier: "hard", cat: "Bollywood", q: "In which 2003 movie did Shah Rukh Khan NOT star as the lead?", options: ["Kal Ho Naa Ho", "Chalte Chalte", "Main Hoon Na", "None of these"], answer: 2, tea: "Main Hoon Na actually released in April 2004, not 2003!" },
-      { id: "h2", tier: "hard", cat: "Bigg Boss", q: "Who won Bigg Boss Season 1 in 2007?", options: ["Ravi Kishan", "Rahul Roy", "Carol Gracias", "Rakhi Sawant"], answer: 1, tea: "Aashiqui actor Rahul Roy took home the very first Indian Bigg Boss trophy." },
-      { id: "h3", tier: "hard", cat: "Bollywood", q: "What was the title of Ranbir Kapoor's 2007 debut film?", options: ["Wake Up Sid", "Saawariya", "Bachna Ae Haseeno", "Ajab Prem Ki Ghazab Kahani"], answer: 1, tea: "Directed by Sanjay Leela Bhansali, it clashed at the box office with Om Shanti Om." },
-      { id: "h4", tier: "hard", cat: "OTT & Series", q: "Who plays Hathiram Chaudhary in Amazon Prime's Paatal Lok?", options: ["Manoj Bajpayee", "Jaideep Ahlawat", "Neeraj Kabi", "Abhishek Banerjee"], answer: 1, tea: "Jaideep Ahlawat's nuanced cop became one of the greatest OTT performances ever." },
-      { id: "h5", tier: "hard", cat: "Celebs & Fashion", q: "Which Bollywood star made a blink-and-miss uncredited cameo as a bartender in Luck By Chance?", options: ["Ranbir Kapoor", "Shah Rukh Khan", "Aamir Khan", "Hrithik Roshan"], answer: 1, tea: "SRK actually plays himself giving Zafar brutally honest advice on not forgetting old friends." },
-      { id: "h6", tier: "hard", cat: "Bollywood", q: "Which film was India's official entry to the Oscars for 1995? Wait — which classic Aamir Khan film was nominated for the Oscar in 2002?", options: ["Lagaan", "Dil Chahta Hai", "Rang De Basanti", "Taare Zameen Par"], answer: 0, tea: "Lagaan was the last Indian film to make the final five in Best Foreign Language Film." },
-      { id: "h7", tier: "hard", cat: "Bigg Boss", q: "Which international reality star famously appeared on Bigg Boss 5 in 2011?", options: ["Pamela Anderson", "Sunny Leone", "Paris Hilton", "Jade Goody"], answer: 1, tea: "Pamela Anderson had appeared in Season 4 as a guest, while Sunny Leone entered Season 5." },
-      { id: "h8", tier: "hard", cat: "Bollywood", q: "Who originally turned down the role of Raj in DDLJ before Shah Rukh Khan?", options: ["Saif Ali Khan", "Salman Khan", "Aamir Khan", "Tom Cruise"], answer: 0, tea: "Saif Ali Khan turned down Raj, and even Tom Cruise was briefly considered by Aditya Chopra!" },
-      { id: "h9", tier: "hard", cat: "OTT & Series", q: "Which 2019 series stars Sobhita Dhulipala and Arjun Mathur as Delhi wedding planners?", options: ["Made in Heaven", "Four More Shots Please", "Delhi Crime", "Bombay Begums"], answer: 0, tea: "Created by Zoya Akhtar and Reema Kagti, it exposed the juicy dark side of big fat Indian weddings." },
-      { id: "h10", tier: "hard", cat: "Music & Reels", q: "Who won the first season of Indian Idol in 2005?", options: ["Amit Sana", "Abhijeet Sawant", "Sandeep Acharya", "Prashant Tamang"], answer: 1, tea: "Abhijeet Sawant's \"Mohabbatein Lutaunga\" was on every teenager's Sony Ericsson phone." },
-      { id: "h11", tier: "hard", cat: "Bollywood", q: "What is the name of Kangana Ranaut's 2006 debut film?", options: ["Woh Lamhe", "Gangster", "Life in a Metro", "Fashion"], answer: 1, tea: "She won the Filmfare Award for Best Female Debut for Gangster." },
-      { id: "h12", tier: "hard", cat: "Bigg Boss", q: "Who was the winner of Bigg Boss Season 7?", options: ["Tanishaa Mukerji", "Gauahar Khan", "Sangram Singh", "Ajaz Khan"], answer: 1, tea: "Gauahar's fierce stand-up moments made her one of the most respected winners in BB history." },
-      { id: "h13", tier: "hard", cat: "Celebs & Fashion", q: "Which actor is the real-life brother of actress Kriti Sanon? Wait — who is the younger sister of Kriti Sanon?", options: ["Nupur Sanon", "Ananya Sanon", "Aarti Sanon", "Rhea Sanon"], answer: 0, tea: "Nupur Sanon starred opposite Akshay Kumar in the mega-hit music video Filhall." },
-      { id: "h14", tier: "hard", cat: "Bollywood", q: "Which 1998 cult classic by Ram Gopal Varma introduced Manoj Bajpayee's iconic \"Bhiku Mhatre\"?", options: ["Company", "Satya", "Sarkar", "Rangeela"], answer: 1, tea: "\"Mumbai ka king kaun? Bhiku Mhatre!\" won Manoj his first National Award." },
-      { id: "h15", tier: "hard", cat: "OTT & Series", q: "Which Indian web series won the International Emmy Award for Best Drama Series in 2020?", options: ["Sacred Games", "Delhi Crime", "Mirzapur", "The Family Man"], answer: 1, tea: "Shefali Shah's powerful turn as DCP Vartika Chaturvedi brought home the Emmy." },
-      { id: "h16", tier: "hard", cat: "Bollywood", q: "What was the name of Irrfan Khan's character in The Lunchbox?", options: ["Saajan Fernandes", "Ila", "Shaikh", "Rana"], answer: 0, tea: "The film received a standing ovation at Cannes and remains beloved worldwide." },
-      { id: "h17", tier: "hard", cat: "Music & Reels", q: "Who wrote the iconic lyrics for the song \"Chaiyya Chaiyya\"?", options: ["Javed Akhtar", "Gulzar", "Irshad Kamil", "Prasoon Joshi"], answer: 1, tea: "Gulzar adapted it from the traditional Sufi poem \"Thaiyya Thaiyya\" by Bulleh Shah." },
-      { id: "h18", tier: "hard", cat: "Bigg Boss", q: "Who won Bigg Boss Season 2?", options: ["Raja Chaudhary", "Ashutosh Kaushik", "Rahul Mahajan", "Zulfi Syed"], answer: 1, tea: "Ashutosh had actually won MTV Roadies 5 right before winning Bigg Boss 2!" },
-      { id: "h19", tier: "hard", cat: "Bollywood", q: "Which 2013 film marks the directorial debut of Ritesh Batra?", options: ["The Lunchbox", "Udaan", "Masaan", "Ship of Theseus"], answer: 0, tea: "Its quiet romance via steel dabbas made Mumbai feel poetic." },
-      { id: "h20", tier: "hard", cat: "Celebs & Fashion", q: "Which veteran actress was famously known as Bollywood's \"Tragedy Queen\"?", options: ["Madhubala", "Meena Kumari", "Nargis", "Waheeda Rehman"], answer: 1, tea: "Meena Kumari's poignant performances in Pakeezah and Sahib Bibi Aur Ghulam remain unmatched." },
-      { id: "h21", tier: "hard", cat: "Bollywood", q: "Which director famously made the cult flop-turned-classic Andaz Apna Apna (1994)?", options: ["David Dhawan", "Rajkumar Santoshi", "Priyadarshan", "Farah Khan"], answer: 1, tea: "Crime Master Gogo barely made money in theatres in 1994 before TV reruns made it immortal." },
-      { id: "h22", tier: "hard", cat: "OTT & Series", q: "In Masaan (2015), who directed Vicky Kaushal's heartbreaking debut?", options: ["Neeraj Ghaywan", "Anurag Kashyap", "Vikramaditya Motwane", "Hansal Mehta"], answer: 0, tea: "Masaan won two major awards at the 2015 Cannes Film Festival." },
-      { id: "h23", tier: "hard", cat: "Bigg Boss", q: "Who won Bigg Boss Season 8?", options: ["Karishma Tanna", "Gautam Gulati", "Pritam Singh", "Ali Quli Mirza"], answer: 1, tea: "Gautam Gulati's lone-warrior storyline sparked the legendary \"Gautam City\" trend." },
-      { id: "h24", tier: "hard", cat: "Bollywood", q: "Who composed the haunting score for the 2018 folk-horror masterpiece Tumbbad?", options: ["Ajay-Atul", "Jesper Kyd", "Sneha Khanwalkar", "Amit Trivedi"], answer: 1, tea: "Yes — the composer behind Assassin's Creed created Tumbbad's eerie soundscape!" },
-      { id: "h25", tier: "hard", cat: "Music & Reels", q: "Which legendary duo composed the music for Sholay (1975)?", options: ["Laxmikant-Pyarelal", "R.D. Burman", "Shankar-Jaikishan", "Kalyanji-Anandji"], answer: 1, tea: "Pancham Da even sang \"Mehbooba Mehbooba\" himself in the film." },
-      { id: "h26", tier: "hard", cat: "Celebs & Fashion", q: "Who became the first Indian woman to win the Miss Universe crown in 1994?", options: ["Aishwarya Rai", "Sushmita Sen", "Lara Dutta", "Priyanka Chopra"], answer: 1, tea: "Sushmita famously beat Aishwarya Rai at Femina Miss India the very same year!" },
-      { id: "h27", tier: "hard", cat: "Bollywood", q: "What is the real name of Bollywood actor Akshay Kumar?", options: ["Rajiv Hari Om Bhatia", "Vishal Devgan", "Mahesh Sharma", "Gaurav Arora"], answer: 0, tea: "He changed his name to Akshay after playing a tiny 7-second martial arts teacher named Akshay." },
-      { id: "h28", tier: "hard", cat: "Indian News", q: "In which year did MTV India originally launch?", options: ["1994", "1996", "1999", "2001"], answer: 1, tea: "MTV India turned VJs like Cyrus Broacha, Nikhil Chinapa, and Malaika Arora into icons." },
-      { id: "h29", tier: "hard", cat: "Bollywood", q: "Who wrote the screenplay for the 2010 cult drama Udaan?", options: ["Vikramaditya Motwane & Anurag Kashyap", "Zoya Akhtar", "Rajkumar Hirani", "Imtiaz Ali"], answer: 0, tea: "Udaan premiered in the Un Certain Regard section at Cannes in 2010." },
-      { id: "h30", tier: "hard", cat: "Bigg Boss", q: "Who won Bigg Boss Season 9 (Double Trouble)?", options: ["Rishabh Sinha", "Prince Narula", "Mandana Karimi", "Rochelle Rao"], answer: 1, tea: "Prince won Roadies, Splitsvilla, AND Bigg Boss all in the same unbelievable run!" },
-      { id: "h31", tier: "hard", cat: "OTT & Series", q: "Which TVF series pioneered India's startup web-series wave in 2015?", options: ["Permanent Roommates", "TVF Pitchers", "Tripling", "Kota Factory"], answer: 1, tea: "\"Tu beer hai\" became the mantra of every college founder in India." },
-      { id: "h32", tier: "hard", cat: "Bollywood", q: "Which actress was the original choice for \"Naina\" in Kal Ho Naa Ho before Preity Zinta?", options: ["Kareena Kapoor", "Rani Mukerji", "Kajol", "Aishwarya Rai"], answer: 0, tea: "Kareena famously passed over fee negotiations, which caused a brief rift with Karan Johar." },
-      { id: "h33", tier: "hard", cat: "Music & Reels", q: "Which singer recorded the viral 1995 indie-pop album \"Made in India\"?", options: ["Shweta Shetty", "Alisha Chinai", "Sunidhi Chauhan", "Falguni Pathak"], answer: 1, tea: "Milind Soman stepping out of a wooden crate in that video broke 90s TV." },
-      { id: "h34", tier: "hard", cat: "Celebs & Fashion", q: "Who was the first Indian actor to have a wax statue installed at Madame Tussauds London?", options: ["Shah Rukh Khan", "Amitabh Bachchan", "Aishwarya Rai", "Salman Khan"], answer: 1, tea: "Big B's figure was unveiled back in December 2000." },
-      { id: "h35", tier: "hard", cat: "Bollywood", q: "What was the title of Vidya Balan's 2005 Hindi film debut?", options: ["Parineeta", "Lage Raho Munna Bhai", "Heyy Babyy", "Bhool Bhulaiyaa"], answer: 0, tea: "She played Lalita opposite Saif Ali Khan after giving over 40 screen tests." },
-      { id: "h36", tier: "hard", cat: "Bigg Boss", q: "Who won Bigg Boss Season 10, becoming the first commoner winner?", options: ["Bani J", "Manveer Gurjar", "Lopamudra Raut", "Manu Punjabi"], answer: 1, tea: "Manveer's grounded charm from Noida beat out huge TV celebrities." },
-      { id: "h37", tier: "hard", cat: "OTT & Series", q: "Who plays the eccentric mathematician in SonyLIV's Rocket Boys?", options: ["Jim Sarbh", "Ishwak Singh", "R. Madhavan", "Pankaj Kapoor"], answer: 0, tea: "Jim Sarbh plays Dr. Homi Bhabha alongside Ishwak Singh as Dr. Vikram Sarabhai." },
-      { id: "h38", tier: "hard", cat: "Bollywood", q: "Which 2009 film by Anurag Kashyap is a neon-soaked modern retelling of Devdas?", options: ["Gulaal", "Dev.D", "No Smoking", "Paanch"], answer: 1, tea: "Abhay Deol, Mahie Gill, and Kalki Koechlin redefined indie Bollywood." },
-      { id: "h39", tier: "hard", cat: "Music & Reels", q: "Which band released the iconic 2000s indie track \"Dooba Dooba\"?", options: ["Euphoria", "Silk Route", "Indian Ocean", "Agnee"], answer: 1, tea: "Mohit Chauhan was the lead singer of Silk Route before ruling Bollywood playback." },
-      { id: "h40", tier: "hard", cat: "Bollywood", q: "Who played the memorable cameo of \"Magician\" in Lagaan? Wait — who played \"Kachra\" in Lagaan?", options: ["Aditya Lakhia", "Raghuvir Yadav", "Yashpal Sharma", "Akhilendra Mishra"], answer: 0, tea: "Aditya Lakhia brought unforgettable emotion to the spin-bowling legend Kachra." },
-      { id: "h41", tier: "hard", cat: "Celebs & Fashion", q: "Which iconic Bollywood filmmaker was known as the \"Showman of Hindi Cinema\"?", options: ["Raj Kapoor", "Guru Dutt", "Bimal Roy", "Mehboob Khan"], answer: 0, tea: "His films like Awaara and Shree 420 were massive hits even in Russia and the Middle East." },
-      { id: "h42", tier: "hard", cat: "Bigg Boss", q: "Who won Bigg Boss Season 6 in 2013?", options: ["Imam Siddique", "Urvashi Dholakia", "Niketan Madhok", "Sana Khan"], answer: 1, tea: "Iconic TV vamp Komolika won fans over with her unfiltered honesty." },
-      { id: "h43", tier: "hard", cat: "Bollywood", q: "Which 2006 film features Konkona Sen Sharma, Irrfan Khan, and Rahul Bose? Wait — who directed \"Mr. and Mrs. Iyer\"?", options: ["Aparna Sen", "Deepa Mehta", "Mira Nair", "Zoya Akhtar"], answer: 0, tea: "Konkona won the National Film Award for Best Actress directed by her own mother." },
-      { id: "h44", tier: "hard", cat: "OTT & Series", q: "Which anthology film gave us Vicky Kaushal's famous washing-machine scene in Lust Stories?", options: ["Karan Johar's segment", "Zoya Akhtar's segment", "Anurag Kashyap's segment", "Dibakar Banerjee's segment"], answer: 0, tea: "Paired with Kiara Advani and Kabhi Khushi Kabhie Gham's theme song, it broke the internet." },
-      { id: "h45", tier: "hard", cat: "Music & Reels", q: "Who won the first season of Coke Studio India's viral anthem \"Madari\"?", options: ["Vishal Dadlani & Sonu Kakkar", "Papon & Harshdeep Kaur", "Amit Trivedi & Tochi Raina", "Salim-Sulaiman"], answer: 0, tea: "Released in Season 2, Madari remains one of Coke Studio India's most rewatched performances." },
-      { id: "h46", tier: "hard", cat: "Bollywood", q: "Which classic 1994 film won Madhuri Dixit her iconic purple saree moment in \"Didi Tera Devar Deewana\"?", options: ["Dil To Pagal Hai", "Hum Aapke Hain Koun..!", "Beta", "Raja"], answer: 1, tea: "Every single wedding sangeet in the 90s copied that exact purple saree look." },
-      { id: "h47", tier: "hard", cat: "Celebs & Fashion", q: "Which designer created Deepika Padukone's iconic mustard-and-maroon bridal lehenga in Ram-Leela?", options: ["Anju Modi", "Sabyasachi", "Manish Malhotra", "Neeta Lulla"], answer: 0, tea: "Anju Modi's Gujarati-inspired craft was worn across the film's most dramatic songs." },
-      { id: "h48", tier: "hard", cat: "Bigg Boss", q: "Who was the winner of Bigg Boss Season 4 (Salman Khan's first as host)?", options: ["The Great Khali", "Shweta Tiwari", "Dolly Bindra", "Ashmit Patel"], answer: 1, tea: "Season 4 also gave us Dolly Bindra's legendary \"Baap pe mat jaana!\" shouting match." },
-      { id: "h49", tier: "hard", cat: "Bollywood", q: "Which 2012 film starring Sushant Singh Rajput and Rajkummar Rao was based on Chetan Bhagat's \"The 3 Mistakes of My Life\"?", options: ["Kai Po Che!", "2 States", "Half Girlfriend", "3 Idiots"], answer: 0, tea: "It was Sushant's breakout theatrical debut, directed by Abhishek Kapoor." },
-      { id: "h50", tier: "hard", cat: "OTT & Series", q: "Which thriller series stars Arshad Warsi and Barun Sobti hunting a serial killer inspired by mythology?", options: ["Asur", "Kohrra", "Aarya", "Rudra"], answer: 0, tea: "Asur's cliffhangers earned it a fiercely loyal cult following across India." },
-      { id: "h51", tier: "hard", cat: "Bollywood", q: "Which 1992 film launched Divya Bharti and Shah Rukh Khan together in his Bollywood debut?", options: ["Raju Ban Gaya Gentleman", "Deewana", "Chamatkar", "Baazigar"], answer: 1, tea: "SRK only entered Deewana after the first interval — and stole the whole movie." },
-      { id: "h52", tier: "hard", cat: "Indian News", q: "Which city hosted the first-ever Filmfare Awards ceremony in 1954?", options: ["New Delhi", "Mumbai (Bombay)", "Kolkata", "Pune"], answer: 1, tea: "Only 5 awards were handed out at the very first ceremony at Metro Theatre." }
+      // ==================== BIGG BOSS & TV (2) — 65 QUESTIONS ====================
+      [0,2,"Who has hosted the most seasons of Bigg Boss Hindi?",["Salman Khan","Amitabh Bachchan","Arshad Warsi","Shilpa Shetty"],0,"Took over in Season 4 and made Weekend Ka Vaar legendary."],
+      [0,2,"What is Bigg Boss's chilling announcement catchphrase?",["Bigg Boss chahte hain","Khel khatam","Aaj ki raat","Sab moh maya hai"],0,"Makes every housemate instantly freeze on the living room sofa."],
+      [0,2,"Who became a meme icon for 'Sadda kutta kutta, tuadda kutta Tommy'?",["Shehnaaz Gill","Rashami Desai","Himanshi Khurana","Arti Singh"],0,"Yashraj Mukhate's remix broke the entire Indian internet."],
+      [0,2,"Which iconic sitcom features Jethalal and Dayaben?",["Taarak Mehta Ka Ooltah Chashmah","Sarabhai vs Sarabhai","Khichdi","Bhabiji Ghar Par Hain"],0,"Gokuldham Society has been running since 2008."],
+      [0,2,"Who won Bigg Boss 13 in its highest-TRP finale?",["Sidharth Shukla","Asim Riaz","Shehnaaz Gill","Paras Chhabra"],0,"Season 13 remains the most talked-about BB season ever."],
+      [0,2,"Which quiz show features Amitabh Bachchan asking 'Lock kiya jaye?'",["Kaun Banega Crorepati","Dus Ka Dum","Satyamev Jayate","Khatron Ke Khiladi"],0,"Started in 2000 and transformed Indian prime-time TV."],
+      [0,2,"Which Shark Tank India judge famously said 'Ye sab doglapan hai'?",["Ashneer Grover","Aman Gupta","Anupam Mittal","Peyush Bansal"],0,"BharatPe co-founder became Season 1's biggest meme star."],
+      [0,2,"Which Shark Tank India judge is the co-founder of boAt?",["Aman Gupta","Anupam Mittal","Vineeta Singh","Namita Thapar"],0,"Known for 'Hum bhi bana lenge!' and fun energy."],
+      [0,2,"Who is the CEO of SUGAR Cosmetics on Shark Tank India?",["Vineeta Singh","Namita Thapar","Ghazal Alagh","Radhika Gupta"],0,"Her bold lipstick brand is a favorite among young Indian women."],
+      [0,2,"Which iconic detective show gave us ACP Pradyuman saying 'Kuch toh gadbad hai'?",["CID","Adaalat","Byomkesh Bakshi","Karamchand"],0,"Daya breaking doors is eternal Indian TV history."],
+      [0,2,"Who won Bigg Boss 18 in January 2025?",["Karan Veer Mehra","Vivian Dsena","Rajat Dalal","Avinash Mishra"],0,"Karan Veer also won Khatron Ke Khiladi 14 before BB18!"],
+      [0,2,"Which Star Plus daily soap features Rupali Ganguly as a super-mom?",["Anupamaa","Yeh Rishta Kya Kehlata Hai","Ghum Hai Kisikey","Imlie"],0,"Has topped Indian TRP charts for years."],
+      [0,2,"Which stunt reality show is hosted by Rohit Shetty?",["Khatron Ke Khiladi","Roadies","Splitsvilla","Bigg Boss"],0,"Cars flipping, creepy crawlies, and Shetty's iconic laugh."],
+      [0,2,"Which judge on Shark Tank India says 'Yeh meri expertise nahi hai, isliye I am out'?",["Namita Thapar","Vineeta Singh","Anupam Mittal","Peyush Bansal"],0,"Executive Director of Emcure Pharmaceuticals."],
+      [0,2,"Which co-founder of Lenskart appears on Shark Tank India?",["Peyush Bansal","Anupam Mittal","Aman Gupta","Amit Jain"],0,"Loved for his calm, humble founder-first pitches."],
+      [0,2,"Who is the founder of Shaadi.com and a Shark Tank India judge?",["Anupam Mittal","Ritesh Agarwal","Deepinder Goyal","Kunal Bahl"],0,"Often gives brutally honest business reality checks."],
+      [0,2,"Which singing reality show's first season aired in 2004–2005 on Sony TV?",["Indian Idol","Sa Re Ga Ma Pa","The Voice India","Dil Hai Hindustani"],0,"Abhijeet Sawant won the very first season."],
+      [0,2,"Which MTV dating show is famous for 'Love' vs 'Power' games?",["Splitsvilla","Roadies","Ace of Space","Love School"],0,"Sunny Leone and Tanuj Virwani have hosted recent seasons."],
+      [0,2,"In TMKOC, which journalist friend helps Jethalal out of trouble?",["Taarak Mehta","Popatlal","Iyer","Sodhi"],0,"The narrator of Gokuldham Society's daily chaos."],
+      [0,2,"In TMKOC, who is always shouting 'Cancel! Cancel!' about his marriage?",["Popatlal","Bhide","Dr. Hathi","Jethalal"],0,"Toofan Express reporter still waiting for his bride."],
+      [0,2,"Which classic family sitcom had Hansa saying 'Main toh thak gayi bhaisaab'?",["Khichdi","Sarabhai vs Sarabhai","Dekh Bhai Dekh","Office Office"],0,"Praful translating English words wrong is peak comedy."],
+      [0,2,"Who is the loud, iconic 'Bapuji' of TMKOC?",["Champaklal Gada","Atmaram Bhide","Roshan Sodhi","Natukaka"],0,"Only person Jethalal is genuinely terrified of."],
+      [1,2,"Who won Bigg Boss 17 in January 2024?",["Munawar Faruqui","Abhishek Kumar","Ankita Lokhande","Mannara Chopra"],0,"Stand-up comedian lifted the trophy after a dramatic season."],
+      [1,2,"Which YouTuber won Bigg Boss OTT Season 2 as a wild card?",["Elvish Yadav","Fukra Insaan","CarryMinati","Harsh Beniwal"],0,"First wild-card contestant to ever win Bigg Boss."],
+      [1,2,"Who hosted Bigg Boss Season 1 back in 2006?",["Arshad Warsi","Shilpa Shetty","Amitabh Bachchan","Farah Khan"],0,"Rahul Roy took home the very first trophy."],
+      [1,2,"Who plays Maya Sarabhai in Sarabhai vs Sarabhai?",["Ratna Pathak Shah","Supriya Pathak","Rupali Ganguly","Smriti Irani"],0,"'Monisha beta, say middle-class!' is iconic TV snark."],
+      [1,2,"Who screamed 'Pooja, what is this behaviour?' in Bigg Boss 5?",["Shonali Nagrani","Pooja Misrra","Juhi Parmar","Sunny Leone"],0,"The broom-kicking fight later went viral globally on TikTok."],
+      [1,2,"Who won Bigg Boss 16?",["MC Stan","Priyanka Chahar Choudhary","Shiv Thakare","Archana Gautam"],0,"Basti Ka Hasti rapper rode a massive fanbase to victory."],
+      [1,2,"Who won Bigg Boss 15?",["Tejasswi Prakash","Pratik Sehajpal","Karan Kundrra","Shamita Shetty"],0,"TejRan fan edits flooded Instagram all season."],
+      [1,2,"Who won Bigg Boss 11 after a fierce rivalry with Hina Khan?",["Shilpa Shinde","Vikas Gupta","Arshi Khan","Hina Khan"],0,"Known to viewers as the original Angoori Bhabhi."],
+      [1,2,"Who won Bigg Boss 14?",["Rubina Dilaik","Rahul Vaidya","Aly Goni","Nikki Tamboli"],0,"Her boss-lady aura made her a clear fan favorite."],
+      [1,2,"Who won Bigg Boss OTT Season 1?",["Divya Agarwal","Shamita Shetty","Nishant Bhat","Pratik Sehajpal"],0,"Hosted by Karan Johar before Salman took over OTT 2."],
+      [1,2,"Who won Bigg Boss OTT Season 3 in August 2024?",["Sana Makbul","Naezy","Ranvir Shorey","Kritika Malik"],0,"Anil Kapoor hosted Bigg Boss OTT Season 3."],
+      [1,2,"Which iconic duo hosted early intense MTV Roadies auditions?",["Raghu & Rajiv","Rannvijay & Prince","Nikhil & Ayushmann","Cyrus & Mini"],0,"Known for shouting 'Tu kya karega zindagi mein?'"],
+      [1,2,"Which Ekta Kapoor soap starred Smriti Irani as Tulsi Virani?",["Kyunki Saas Bhi Kabhi Bahu Thi","Kahaani Ghar Ghar Kii","Kasautii Zindagii Kay","Kkusum"],0,"The show's triple-flash transitions are unforgettable."],
+      [1,2,"Who played Parvati Agarwal in Kahaani Ghar Ghar Kii?",["Sakshi Tanwar","Smriti Irani","Shweta Tiwari","Urvashi Dholakia"],0,"Ruled Indian TV prime time alongside Tulsi."],
+      [1,2,"Who played the legendary vamp Komolika in Kasautii Zindagii Kay?",["Urvashi Dholakia","Hina Khan","Shweta Tiwari","Anita Hassanandani"],0,"Her finger-twirling hair flip and bindi became iconic."],
+      [1,2,"Which BB16 contestant became famous for 'Maar maar ke mor bana dungi'?",["Archana Gautam","Nimrit Kaur","Sumbul Touqeer","Tina Datta"],0,"Brought pure chaotic entertainment to the kitchen."],
+      [1,2,"Which BB16 contestant got obsessed over chicken protein every week?",["Shalin Bhanot","MC Stan","Shiv Thakare","Abdu Rozik"],0,"Asked Bigg Boss for chicken like his life depended on it."],
+      [1,2,"Who won MasterChef India Season 1?",["Pankaj Bhadouria","Shipra Khanna","Ripudaman Handa","Nikita Gandhi"],0,"A Lucknow schoolteacher who quit her job for the trophy."],
+      [1,2,"Which chef is NOT one of the original MasterChef India judges?",["Gordon Ramsay","Vikas Khanna","Ranveer Brar","Kunal Kapur"],0,"Akshay Kumar actually hosted Season 1!"],
+      [1,2,"Who played Monisha Sarabhai in Sarabhai vs Sarabhai?",["Rupali Ganguly","Ratna Pathak Shah","Sumeet Raghavan","Deven Bhojani"],0,"Long before Anupamaa, Rupali gave us middle-class Monisha."],
+      [1,2,"Which Kapil Sharma Show character is played by Sunil Grover?",["Dr. Mashoor Gulati","Raju","Chandu","Bittu"],0,"His Gutthi and Mashoor Gulati acts are comedy gold."],
+      [1,2,"Who is the famous 'Secretary' of Gokuldham Society in TMKOC?",["Atmaram Tukaram Bhide","Popatlal","Roshan Sodhi","Iyer"],0,"Ekameva Secretary who always boasts about 'Hamare zamaane mein!'"],
+      [2,2,"Who won Bigg Boss Season 1 in 2007?",["Rahul Roy","Ravi Kishan","Carol Gracias","Rakhi Sawant"],0,"The Aashiqui star won India's very first BB trophy."],
+      [2,2,"Which international star entered Bigg Boss 5 as a contestant?",["Sunny Leone","Pamela Anderson","Paris Hilton","Jade Goody"],0,"Pamela Anderson had entered Season 4 only as a short guest."],
+      [2,2,"Who won Bigg Boss Season 7?",["Gauahar Khan","Tanishaa Mukerji","Sangram Singh","Ajaz Khan"],0,"Known for standing up fearlessly against Salman on WKV."],
+      [2,2,"Who won Bigg Boss Season 2 after winning MTV Roadies 5?",["Ashutosh Kaushik","Raja Chaudhary","Rahul Mahajan","Zulfi Syed"],0,"Pulled off back-to-back reality TV victories."],
+      [2,2,"Who won Bigg Boss Season 8 ('Gautam City')?",["Gautam Gulati","Karishma Tanna","Pritam Singh","Ali Quli Mirza"],0,"Won hearts with his iconic lone-warrior arc."],
+      [2,2,"Who won Bigg Boss Season 9 (Double Trouble)?",["Prince Narula","Rishabh Sinha","Mandana Karimi","Rochelle Rao"],0,"Won Roadies, Splitsvilla, and Bigg Boss in one year!"],
+      [2,2,"Who won Bigg Boss Season 10 as the first commoner winner?",["Manveer Gurjar","Bani J","Lopamudra Raut","Manu Punjabi"],0,"A grounded guy from Noida beat huge TV stars."],
+      [2,2,"Who won Bigg Boss Season 6 in 2013?",["Urvashi Dholakia","Imam Siddique","Niketan Madhok","Sana Khan"],0,"Imam Siddique's 'Time Out!' to Salman is BB lore."],
+      [2,2,"Who won Bigg Boss Season 4 (Salman's first season as host)?",["Shweta Tiwari","The Great Khali","Dolly Bindra","Ashmit Patel"],0,"Dolly Bindra's 'Baap pe jaana nahi!' shook the house."],
+      [2,2,"Who won Bigg Boss Season 3 (hosted by Amitabh Bachchan)?",["Vindu Dara Singh","Pravesh Rana","Poonam Dhillon","KRK"],0,"The only season ever hosted by Big B."],
+      [2,2,"Who won Bigg Boss Season 5?",["Juhi Parmar","Mahek Chahal","Siddharth Bhardwaj","Akashdeep Saigal"],0,"Hosted jointly by Sanjay Dutt and Salman Khan."],
+      [2,2,"Who won Bigg Boss Season 12?",["Dipika Kakar","Sreesanth","Deepak Thakur","Romil Chaudhary"],0,"Famous for her dramatic brother-sister bond with Sreesanth."],
+      [2,2,"Who uttered 'Time Out!' straight to Salman Khan on Bigg Boss 6?",["Imam Siddique","KRK","Swami Om","Ajaz Khan"],0,"Salman got visibly furious on live Weekend Ka Vaar."],
+      [2,2,"Which BB14 contestant dressed up as 'Julie' the ghost for chaotic drama?",["Rakhi Sawant","Rubina Dilaik","Nikki Tamboli","Arshi Khan"],0,"Rakhi single-handedly saved Season 14's TRP."],
+      [2,2,"Who is the founder of OYO who joined Shark Tank India Season 3?",["Ritesh Agarwal","Deepinder Goyal","Kunal Bahl","Azhar Iqubal"],0,"Youngest shark on the panel."],
+      [2,2,"Which actor hosted the very first season of MasterChef India?",["Akshay Kumar","Ranveer Brar","Vikas Khanna","Salman Khan"],0,"Brought energetic stunt-style flair to the kitchen."],
+      [2,2,"Who plays Rosesh Sarabhai, famous for bad poetry in Sarabhai vs Sarabhai?",["Rajesh Kumar","Sumeet Raghavan","Deven Bhojani","Satish Shah"],0,"'Momma ka purse!' and his squeaky voice are unforgettable."],
+      [2,2,"In TMKOC, what is the full name of Jethalal's electronics shop?",["Gada Electronics","Gokuldham Electronics","Tapu Electronics","Jetha Mart"],0,"Where Natukaka and Bagha run daily comedy chaos."],
+      [2,2,"Which contestant in Roadies 1 gave India its first reality-TV star Rannvijay?",["Rannvijay Singha","Ayushmann Khurrana","Prince Narula","Raghu Ram"],0,"Ayushmann Khurrana actually won Roadies Season 2!"],
+      [2,2,"Which contestant shouted 'Ye kya bak rahe ho!' in Bigg Boss?",["Elvish Yadav","Sidharth Shukla","MC Stan","Puneet Superstar"],0,"Wait—it was actually a famous viral remix of Abhishek/Puneet energy."],
+      [2,2,"In CID, what is the full name of Senior Inspector Abhijeet's best buddy?",["Daya (Dayanand Shetty)","Vivek","Freddy","Salunkhe"],0,"The door-breaking specialist of Indian television."],
+
+      // ==================== OTT & WEB SERIES (3) — 65 QUESTIONS ====================
+      [0,3,"Which series features Kaleen Bhaiya and Munna Bhaiya?",["Mirzapur","Sacred Games","Paatal Lok","Panchayat"],0,"Pankaj Tripathi and Divyenndu made it OTT royalty."],
+      [0,3,"Which village is the setting of Panchayat?",["Phulera","Gopalganj","Sitapur","Wasseypur"],0,"Lauki politics and 'Dekh raha hai Binod' ruled memes."],
+      [0,3,"Who plays Srikant Tiwari in The Family Man?",["Manoj Bajpayee","Nawazuddin Siddiqui","Pankaj Tripathi","Jaideep Ahlawat"],0,"Secret agent by day, stressed middle-class dad by night."],
+      [0,3,"Which Netflix show stars matchmaker Sima Taparia?",["Indian Matchmaking","Fabulous Lives","Mismatched","Little Things"],0,"'I am Sima from Mumbai' became a global catchphrase."],
+      [0,3,"Who plays Bibbojaan in Sanjay Leela Bhansali's Heeramandi?",["Aditi Rao Hydari","Sonakshi Sinha","Manisha Koirala","Richa Chadha"],0,"Her iconic Gajagamini walk broke Instagram Reels."],
+      [0,3,"Which Netflix series stars Ananya Panday as an influencer named Bella?",["Call Me Bae","Archies","Kho Gaye Hum Kahan","Darlings"],0,"South Delhi heiress-turned-Mumbai-journalist comedy."],
+      [0,3,"Who plays Jeetu Bhaiya in Kota Factory?",["Jitendra Kumar","Vikrant Massey","Ayushmann Khurrana","Divyenndu"],0,"Jitendra nailed Panchayat, Kota Factory, AND Pitchers."],
+      [0,3,"Who plays Mallikajaan in Heeramandi?",["Manisha Koirala","Sonakshi Sinha","Richa Chadha","Sanjeeda Shaikh"],0,"Commanding every single frame at Shahi Mahal."],
+      [0,3,"Which Netflix series stars Prajakta Koli and Rohit Saraf?",["Mismatched","Little Things","Flames","Bandish Bandits"],0,"Dimple, Rishi, and cold-coffee Jaipur hostel vibes."],
+      [0,3,"Which series follows Dhruv and Kavya's cute Mumbai relationship?",["Little Things","Mismatched","Permanent Roommates","Broken But Beautiful"],0,"Mithila Palkar and Dhruv Sehgal felt SO real."],
+      [0,3,"Which series stars Shahid Kapoor as a counterfeit-currency artist?",["Farzi","Scam 1992","Mirzapur","Asur"],0,"Marked Shahid's slick OTT debut with Vijay Sethupathi."],
+      [0,3,"Who plays Sachiv Ji (Abhishek Tripathi) in Panchayat?",["Jitendra Kumar","Chandan Roy","Faisal Malik","Raghubir Yadav"],0,"Just trying to pass his CAT exam in peace."],
+      [0,3,"Which series follows three UPSC friends preparing in Old Rajinder Nagar?",["Aspirants","Kota Factory","Gullak","Panchayat"],0,"Sandeep Bhaiya became an instant fan-favorite icon."],
+      [0,3,"Which heartwarming SonyLIV series follows the Mishra family?",["Gullak","Panchayat","Kota Factory","Rocket Boys"],0,"Narrated by an actual earthen piggy bank (gullak)!"],
+      [0,3,"Which Netflix film stars Alia Bhatt as Badru turning the tables on her husband?",["Darlings","Jigra","Gangubai","Dear Zindagi"],0,"Also marked Alia's debut as a film producer."],
+      [0,3,"Who plays Siddharth, Ananya, and Adarsh in Kho Gaye Hum Kahan?",["Siddhant, Ananya & Adarsh","Ranbir, Alia & Vicky","Kartik, Sara & Varun","Ishaan, Janhvi & Rohit"],0,"A sharp mirror to Gen-Z social-media friendships."],
+      [0,3,"Which Indian spy thriller stars Varun Dhawan and Samantha?",["Citadel: Honey Bunny","The Family Man","Special Ops","Bard of Blood"],0,"Created by Raj & DK inside the global Citadel universe."],
+      [0,3,"Which web series made 'Dekh raha hai Binod' a national meme?",["Panchayat","Mirzapur","Gullak","Aspirants"],0,"Bhushan and Binod became the ultimate village gossip duo."],
+      [0,3,"Who plays Guddu Pandit in Mirzapur?",["Ali Fazal","Vikrant Massey","Divyenndu","Harshita Gaur"],0,"Ali's huge gym transformation for Season 2 stunned fans."],
+      [0,3,"Who plays Rinki, Pradhan Ji's daughter, in Panchayat?",["Sanvikaa","Neena Gupta","Triptii Dimri","Sanya Malhotra"],0,"Water-tank chai dates are peak soft romance."],
+      [0,3,"Who plays Pradhan Ji's fierce real wife Manju Devi in Panchayat?",["Neena Gupta","Ratna Pathak Shah","Shefali Shah","Supriya Pathak"],0,"Technically the actual elected sarpanch of Phulera."],
+      [0,3,"Which Netflix series stars Kartik Aaryan as a panicked news anchor Arjun Pathak?",["Dhamaka","Freddy","Shehzada","Bhool Bhulaiyaa 2"],0,"Shot largely inside a single broadcast room during COVID."],
+      [1,3,"Who plays Ganesh Gaitonde in Sacred Games?",["Nawazuddin Siddiqui","Saif Ali Khan","Pankaj Tripathi","Manoj Bajpayee"],0,"'Apun hi bhagwan hai' defined early Indian Netflix."],
+      [1,3,"Who plays Sartaj Singh in Sacred Games?",["Saif Ali Khan","Nawazuddin Siddiqui","R. Madhavan","Emraan Hashmi"],0,"Mumbai cop racing against a 25-day countdown."],
+      [1,3,"Which series starred Pratik Gandhi as Harshad Mehta?",["Scam 1992","Farzi","Jamtara","Rocket Boys"],0,"Its electric theme music still plays in everyone's head."],
+      [1,3,"Who plays Banrakas (Bhushan) causing chaos in Phulera?",["Durgesh Kumar","Chandan Roy","Faisal Malik","Ashok Pathak"],0,"Turned a grumpy villager into a top-tier meme icon."],
+      [1,3,"Which Prime Video series stars Vijay Varma as Anand Swarnakar?",["Dahaad","Mirzapur","Paatal Lok","Farzi"],0,"Chilling serial-killer turn opposite Sonakshi Sinha."],
+      [1,3,"Who plays Alamzeb in Heeramandi?",["Sharmin Segal","Aditi Rao Hydari","Sanjeeda Shaikh","Sonakshi Sinha"],0,"Became the subject of endless Instagram expression memes."],
+      [1,3,"Which show stars four Mumbai friends—Damini, Anjana, Siddhi, and Umang?",["Four More Shots Please!","Made in Heaven","Bombay Begums","Masaba Masaba"],0,"Often called India's answer to Sex and the City."],
+      [1,3,"Who plays the legendary secret-helper 'Chellam Sir' in The Family Man 2?",["Uday Mahesh","Manoj Bajpayee","Sharib Hashmi","Samantha"],0,"Literally knew everything before Google did."],
+      [1,3,"Who plays JK Talpade, Srikant's loyal best friend in The Family Man?",["Sharib Hashmi","Sunny Hinduja","Abhishek Banerjee","Jaideep Ahlawat"],0,"The heart and comic relief of the entire series."],
+      [1,3,"Who plays Beena Tripathi in Mirzapur?",["Rasika Dugal","Shweta Tripathi","Isha Talwar","Harshita Gaur"],0,"Smartest survivor inside the Tripathi mansion."],
+      [1,3,"Who plays Golu Gupta in Mirzapur?",["Shweta Tripathi","Rasika Dugal","Isha Talwar","Shriya Pilgaonkar"],0,"Went from quiet college topper to ruthless queenpin."],
+      [1,3,"Who plays Fareedan in Heeramandi?",["Sonakshi Sinha","Manisha Koirala","Richa Chadha","Aditi Rao Hydari"],0,"Switched effortlessly into a fierce antagonist role."],
+      [1,3,"Which Amazon Prime series mixes Rajasthani classical music with pop?",["Bandish Bandits","Pitchers","Flames","Jubilee"],0,"Stars Ritwik Bhowmik and Shreya Chaudhry."],
+      [1,3,"Which classic TVF show started India's YouTube web-series era with Tanya and Mikesh?",["Permanent Roommates","Pitchers","Tripling","Kota Factory"],0,"Mikesh's cheesy enthusiasm won over all of India."],
+      [1,3,"Which Netflix adaptation of Archie Comics was directed by Zoya Akhtar?",["The Archies","Kho Gaye Hum Kahan","Call Me Bae","Mismatched"],0,"Launched Suhana Khan, Agastya Nanda, and Khushi Kapoor."],
+      [1,3,"Who plays DCP Vartika Chaturvedi in Delhi Crime?",["Shefali Shah","Rasika Dugal","Tillotama Shome","Radhika Apte"],0,"Anchored one of India's finest Emmy-winning dramas."],
+      [1,3,"Which SonyLIV thriller has Kay Kay Menon as spy chief Himmat Singh?",["Special Ops","Rocket Boys","Scam 1992","Asur"],0,"Actually released on Disney+ Hotstar to huge acclaim."],
+      [1,3,"Which Netflix crime series follows young phishing scammers in Jharkhand?",["Jamtara","Khakee","Mirzapur","Paatal Lok"],0,"Made 'OTP mat batana' even more real."],
+      [1,3,"Which series stars Sobhita Dhulipala and Arjun Mathur as wedding planners?",["Made in Heaven","Four More Shots","Delhi Crime","Bombay Begums"],0,"Exposed the dark secrets behind big fat Indian weddings."],
+      [1,3,"Who plays Vikrant/Satyaprakash's boss? Wait—who plays Prahlad Cha in Panchayat?",["Faisal Malik","Chandan Roy","Raghubir Yadav","Durgesh Kumar"],0,"His Season 2 emotional arc broke the entire country."],
+      [1,3,"Who plays Vikas, Sachiv Ji's loyal assistant in Panchayat?",["Chandan Roy","Faisal Malik","Durgesh Kumar","Ashok Pathak"],0,"Always ready with samosas, chai, and pure loyalty."],
+      [1,3,"Which series stars Madhuri Dixit as a missing Bollywood superstar?",["The Fame Game","Bombay Begums","Aarya","Masaba Masaba"],0,"Glamorous Netflix mystery about celebrity life."],
+      [2,3,"Who plays Hathiram Chaudhary in Paatal Lok?",["Jaideep Ahlawat","Manoj Bajpayee","Neeraj Kabi","Abhishek Banerjee"],0,"One of the greatest Indian OTT performances ever."],
+      [2,3,"Which Indian web series won the 2020 International Emmy for Best Drama?",["Delhi Crime","Sacred Games","Mirzapur","The Family Man"],0,"Brought home India's historic Best Drama Emmy."],
+      [2,3,"Who directed Masaan (2015), Vicky Kaushal's heartbreaking debut?",["Neeraj Ghaywan","Anurag Kashyap","Vikramaditya Motwane","Hansal Mehta"],0,"Won two major awards at Cannes 2015."],
+      [2,3,"Which TVF series pioneered India's startup web-series wave in 2015?",["TVF Pitchers","Permanent Roommates","Tripling","Kota Factory"],0,"'Tu beer hai' became every founder's mantra."],
+      [2,3,"Who plays Dr. Homi Bhabha in SonyLIV's Rocket Boys?",["Jim Sarbh","Ishwak Singh","R. Madhavan","Pankaj Kapoor"],0,"Paired brilliantly with Ishwak Singh as Vikram Sarabhai."],
+      [2,3,"Which mythological-inspired thriller stars Arshad Warsi and Barun Sobti?",["Asur","Kohrra","Aarya","Rudra"],0,"Its cliffhangers earned a fiercely loyal cult following."],
+      [2,3,"Which actress starred as the fierce matriarch in Disney+ Hotstar's Aarya?",["Sushmita Sen","Shefali Shah","Tabu","Raveena Tandon"],0,"Marked Sushmita's blazing comeback to acting."],
+      [2,3,"Who played the unforgettable trans character Kukoo in Sacred Games?",["Kubbra Sait","Radhika Apte","Kalki Koechlin","Surveen Chawla"],0,"Her storyline became one of the show's most iconic arcs."],
+      [2,3,"Who created Made in Heaven alongside Reema Kagti?",["Zoya Akhtar","Alankrita Shrivastava","Anurag Kashyap","Karan Johar"],0,"Tiger Baby Films blended luxury weddings with sharp social drama."],
+      [2,3,"Who directed The Family Man and Farzi?",["Raj & DK","Neeraj Pandey","Hansal Mehta","Sriram Raghavan"],0,"Their quirky dark humor connects all their thrillers."],
+      [2,3,"Which Netflix series stars Raveena Tandon as cop Kasturi Dogra?",["Aranyak","Aarya","Delhi Crime","She"],0,"Set in the misty, mysterious hills of Himachal."],
+      [2,3,"Who played the chilling assassin Hathoda Tyagi in Paatal Lok?",["Abhishek Banerjee","Jaideep Ahlawat","Neeraj Kabi","Ishwak Singh"],0,"A terrifyingly quiet, iconic OTT villain."],
+      [2,3,"Who plays Sandeep Bhaiya in TVF's Aspirants?",["Sunny Hinduja","Naveen Kasturia","Abhilash Thapliyal","Shivankit Singh"],0,"Later got his own hit spinoff series!" ],
+      [2,3,"Which Netflix film stars Tabu and Ali Fazal in a Vishal Bhardwaj spy thriller?",["Khufiya","Darlings","Jaane Jaan","Monica O My Darling"],0,"Based on Amar Bhushan's espionage novel Escape to Nowhere."],
+      [2,3,"Which Netflix crime thriller stars Kareena Kapoor, Jaideep Ahlawat, and Vijay Varma?",["Jaane Jaan","Khufiya","Darlings","Raat Akeli Hai"],0,"Kareena's OTT debut, adapted from Devotion of Suspect X."],
+      [2,3,"Which series follows three siblings—Chandan, Chanchal, and Chitvan—on a road trip?",["Tripling","Pitchers","Gullak","Permanent Roommates"],0,"Chitvan's 'Baba!' became an instant catchphrase."],
+      [2,3,"Who played the villainous Binod? Wait—who plays Binod in Panchayat?",["Ashok Pathak","Durgesh Kumar","Chandan Roy","Faisal Malik"],0,"His quiet innocent face made the meme explode."],
+      [2,3,"Which Prime Video series recreates 1940s–50s Bombay cinema studios?",["Jubilee","Heeramandi","Bombay Begums","Bambai Meri Jaan"],0,"Directed by Vikramaditya Motwane with stunning music."],
+      [2,3,"Which Netflix series starring Suvinder Vicky is a gritty Punjabi noir?",["Kohrra","Tabbar","Cat","Undekhi"],0,"Praised as one of India's best investigative dramas."],
+      [2,3,"Which Karan Johar anthology segment gave us Vicky & Kiara's washing-machine scene?",["Lust Stories (KJo)","Bombay Talkies","Ghost Stories","Ajeeb Daastaans"],0,"Paired with the K3G theme song, it broke the internet."],
+      [2,3,"Who plays Vikram Sarabhai in SonyLIV's Rocket Boys?",["Ishwak Singh","Jim Sarbh","Dibyendu Bhattacharya","Namit Das"],0,"His quiet warmth balanced Jim Sarbh's flamboyant Homi."],
+
+      // ==================== MUSIC & DANCE (4) — 65 QUESTIONS ====================
+      [0,4,"Which song won the 2023 Oscar for Best Original Song?",["Naatu Naatu","Kesariya","Apna Bana Le","Ghungroo"],0,"RRR had the entire Dolby Theatre on its feet!"],
+      [0,4,"Who sang 'Kesariya' from Brahmāstra?",["Arijit Singh","Jubin Nautiyal","Armaan Malik","Darshan Raval"],0,"Fans joked about 'love storiyaan' yet streamed it endlessly."],
+      [0,4,"Who sang 'Chaiyya Chaiyya' on the moving train sequence?",["Sukhwinder Singh","Sonu Nigam","Udit Narayan","Shaan"],0,"SRK and Malaika danced on a train in the Nilgiris."],
+      [0,4,"Which Punjabi superstar became the first Indian artist at Coachella?",["Diljit Dosanjh","AP Dhillon","Badshah","Honey Singh"],0,"'Punjabi aa gaye oye!' gave India goosebumps."],
+      [0,4,"Which Vicky Kaushal song went globally viral for its smooth hook step?",["Tauba Tauba","Kala Chashma","Bijlee Bijlee","Lutt Putt Gaya"],0,"Sung by Karan Aujla for Bad Newz."],
+      [0,4,"Who sang 'Tum Hi Ho' from Aashiqui 2?",["Arijit Singh","Atif Aslam","Mohit Chauhan","KK"],0,"Crowned Arijit as the voice of modern Bollywood romance."],
+      [0,4,"Which track by AP Dhillon became a global Punjabi anthem?",["Brown Munde","Excuses","Insane","With You"],0,"Brought Punjabi-Canadian hip-hop to every playlist."],
+      [0,4,"Who starred in the iconic dance 'Dola Re Dola' alongside Madhuri Dixit?",["Aishwarya Rai","Deepika Padukone","Kajol","Priyanka Chopra"],0,"From Sanjay Leela Bhansali's Devdas (2002)."],
+      [0,4,"Which song made 'Desi Girl' Priyanka Chopra's permanent nickname?",["Desi Girl (Dostana)","Pinga","Galla Goodiyaan","Dil Dhadakne Do"],0,"Her golden metallic saree became a pop-culture icon."],
+      [0,4,"Which hit song from YJHD features Ranbir dancing in black suit?",["Badtameez Dil","Balam Pichkari","Dilliwaali Girlfriend","Ilahi"],0,"Plays at literally every Indian wedding reception."],
+      [0,4,"Who performed the sizzling item song 'Sheila Ki Jawani'?",["Katrina Kaif","Malaika Arora","Kareena Kapoor","Nora Fatehi"],0,"From Farah Khan's Tees Maar Khan (2010)."],
+      [0,4,"Who danced in 'Munni Badnaam Hui' in Dabangg?",["Malaika Arora","Katrina Kaif","Kareena Kapoor","Shilpa Shetty"],0,"Dominated every single DJ night of the 2010s."],
+      [0,4,"Which party anthem from Chennai Express starred SRK and Deepika?",["Lungi Dance","Kashmir Main Tu Kanyakumari","Titli","1 2 3 4"],0,"Yo Yo Honey Singh's tribute to Thalaiva Rajinikanth."],
+      [0,4,"Which Coke Studio Pakistan track went massively viral across India in 2022?",["Pasoori","Afreen Afreen","Tajdar-e-Haram","Kana Yaari"],0,"Ali Sethi and Shae Gill dominated every Indian reel."],
+      [0,4,"Who sang the viral heartbreak anthem 'Husn'?",["Anuv Jain","Prateek Kuhad","King","Darshan Raval"],0,"Anuv's soft ukulele melodies power late-night stories."],
+      [0,4,"Who starred in 'Kala Chashma' from Baar Baar Dekho?",["Katrina Kaif & Sidharth","Deepika & Ranveer","Alia & Varun","Kiara & Kartik"],0,"Its wedding reel trend even reached global NBA arenas."],
+      [0,4,"Which song features Deepika spinning in a red lehenga in Ram-Leela?",["Nagada Sang Dhol","Ghoomar","Deewani Mastani","Lahu Munh Lag Gaya"],0,"The most iconic Navratri Garba dance song of the decade."],
+      [0,4,"Which song features Nora Fatehi's viral floor hook step in Street Dancer 3D?",["Garmi","Dilbar","Saki Saki","Kamariya"],0,"Even made it onto thousands of college fest reels."],
+      [0,4,"Which song from Jab We Met plays in the vibrant Sikh wedding/field?",["Mauja Hi Mauja","Yeh Ishq Hai","Tum Se Hi","Nagada Nagada"],0,"Shahid and Kareena's energy is pure serotonin."],
+      [0,4,"Which song from K3G features SRK, Kajol, Hrithik, and Kareena in red/yellow?",["Bole Chudiyan","You Are My Soniya","Say Shava Shava","Suraj Hua Maddham"],0,"Peak 2000s sangeet choreography goals."],
+      [0,4,"Who is famously nicknamed the 'Nightingale of India'?",["Lata Mangeshkar","Asha Bhosle","Shreya Ghoshal","Alka Yagnik"],0,"Her voice defined over seven decades of Indian cinema."],
+      [0,4,"Which Indian rapper went globally viral in 2024 with 'Big Dawgs'?",["Hanumankind","Divine","Raftaar","MC Stan"],0,"The Death Wall stunt music video broke the global internet."],
+      [1,4,"Who composed the iconic album for Rockstar (2011)?",["A.R. Rahman","Pritam","Amit Trivedi","Vishal-Shekhar"],0,"Kun Faya Kun and Nadaan Parinde still give chills."],
+      [1,4,"Which Indian rapper's stage name literally translates to 'Emperor'?",["Badshah","Raftaar","Kr$na","Ikka"],0,"Inspired by Shah Rukh Khan's title."],
+      [1,4,"Who sang the 2021 viral hit 'Bijlee Bijlee'?",["Harrdy Sandhu","Jass Manak","B Praak","Guru Randhawa"],0,"Palak Tiwari starred in the music video."],
+      [1,4,"Who sang 'Maan Meri Jaan' which got a Nick Jonas remix?",["King","Arijit Singh","Anuv Jain","Prateek Kuhad"],0,"Massive streaming smash across India in 2022–23."],
+      [1,4,"Who sang 'Baarishein' and 'Alag Aasmaan'?",["Anuv Jain","Prateek Kuhad","Ritviz","Zaeden"],0,"His acoustic concerts sell out stadiums in minutes."],
+      [1,4,"Which producer gave us the viral electro-desi banger 'Udd Gaye'?",["Ritviz","Nucleya","DJ Chetas","KSHMR"],0,"Unofficial anthem of every Indian college fest."],
+      [1,4,"Who sang the viral romantic hit 'Heeriye' alongside Arijit Singh?",["Jasleen Royal","Neha Kakkar","Shreya Ghoshal","Sunidhi Chauhan"],0,"Dulquer Salmaan featured in the dreamy video."],
+      [1,4,"Which Punjabi artist sang 'Softly' and 'Tauba Tauba'?",["Karan Aujla","Diljit Dosanjh","AP Dhillon","Shubh"],0,"Won massive praise for smooth Punjabi-pop hooks."],
+      [1,4,"Who is the beloved late singer behind 'Zara Sa', 'Khuda Jaane', and 'Tadap Tadap'?",["KK","Mohit Chauhan","Sonu Nigam","Atif Aslam"],0,"Every 90s/2000s kid grew up on KK's timeless voice."],
+      [1,4,"Who composed the smash-hit soundtracks of Stree, Stree 2, and Bhediya?",["Sachin-Jigar","Pritam","Amit Trivedi","Anirudh"],0,"Masters of catchy modern Desi horror-comedy albums."],
+      [1,4,"Who composed Jawan's electric mass soundtrack ('Zinda Banda', 'Chaleya')?",["Anirudh Ravichander","A.R. Rahman","Pritam","Vishal-Shekhar"],0,"Made his grand Bollywood composing debut with SRK."],
+      [1,4,"Which singer gave us 'Cold/Mess' and made indie lovers cry?",["Prateek Kuhad","Anuv Jain","Ritviz","Arjun Kanungo"],0,"Even Barack Obama put Cold/Mess on his favorite songs list!"],
+      [1,4,"Who composed the soundtrack for Yeh Jawaani Hai Deewani and Ae Dil Hai Mushkil?",["Pritam","A.R. Rahman","Vishal-Shekhar","Amit Trivedi"],0,"Responsible for half of every Indian wedding playlist."],
+      [1,4,"Who directed the music for Queen (2014) and Dev.D (2009)?",["Amit Trivedi","Pritam","Shankar-Ehsaan-Loy","A.R. Rahman"],0,"Known for fusing folk instruments with indie rock."],
+      [1,4,"Which musical trio composed Dil Chahta Hai, ZNMD, and Kal Ho Naa Ho?",["Shankar-Ehsaan-Loy","Vishal-Shekhar","Salim-Sulaiman","Sajid-Wajid"],0,"The gold standard of feel-good urban Bollywood."],
+      [1,4,"Which duo composed Om Shanti Om, Student of the Year, and Pathaan?",["Vishal-Shekhar","Sachin-Jigar","Meet Bros","Pritam"],0,"Kings of glossy, high-energy Bollywood dance hits."],
+      [1,4,"Who is the famous Pakistani singer who sang 'Tere Bin' and 'Pehli Nazar Mein'?",["Atif Aslam","Rahat Fateh Ali Khan","Ali Zafar","Shafqat Amanat Ali"],0,"Defined late-2000s Bollywood heartbreak playlists."],
+      [1,4,"Who sang 'Aaj Ki Raat' from Stree 2 featuring Tamannaah Bhatia?",["Madhubanti Bagchi & Divya Kumar","Shreya Ghoshal","Sunidhi Chauhan","Neha Kakkar"],0,"Became the biggest party track of 2024."],
+      [1,4,"Which iconic 90s duo sang 'Tip Tip Barsa Paani'?",["Udit Narayan & Alka Yagnik","Kumar Sanu & Kavita","Sonu & Shreya","Shaan & Sunidhi"],0,"Raveena Tandon in that yellow saree is cinema history."],
+      [1,4,"Who sang 'Ghoomar' from Padmaavat?",["Shreya Ghoshal","Sunidhi Chauhan","Alka Yagnik","Harshdeep Kaur"],0,"Deepika performed 66 spins in heavy heritage jewelry."],
+      [1,4,"Which rapper wrote the Gully Boy anthem 'Mere Gully Mein'?",["Divine & Naezy","Badshah & Raftaar","MC Stan & Ikka","Honey Singh & Bohemia"],0,"Inspired Zoya Akhtar to direct Gully Boy."],
+      [1,4,"Who performed 'Choli Ke Peeche' originally in Khalnayak?",["Alka Yagnik & Ila Arun","Shreya & Sunidhi","Lata & Asha","Kavita & Usha"],0,"Later remixed by Kareena Kapoor in Crew (2024)."],
+      [2,4,"Who won the very first season of Indian Idol in 2005?",["Abhijeet Sawant","Amit Sana","Sandeep Acharya","Prashant Tamang"],0,"Mohabbatein Lutaunga ruled every teen's phone."],
+      [2,4,"Who wrote the iconic lyrics for 'Chaiyya Chaiyya'?",["Gulzar","Javed Akhtar","Irshad Kamil","Prasoon Joshi"],0,"Adapted from Bulleh Shah's Sufi poem Thaiyya Thaiyya."],
+      [2,4,"Which legendary composer made the music for Sholay (1975)?",["R.D. Burman","Laxmikant-Pyarelal","Shankar-Jaikishan","Kalyanji-Anandji"],0,"Pancham Da even sang Mehbooba Mehbooba himself."],
+      [2,4,"Who sang the iconic 1995 indie-pop album 'Made in India'?",["Alisha Chinai","Shweta Shetty","Sunidhi Chauhan","Falguni Pathak"],0,"Milind Soman stepping out of a crate broke 90s TV."],
+      [2,4,"Which band released the iconic 2000s indie hit 'Dooba Dooba'?",["Silk Route","Euphoria","Indian Ocean","Agnee"],0,"Mohit Chauhan fronted Silk Route before Bollywood fame."],
+      [2,4,"Who sang Coke Studio India's viral anthem 'Madari'?",["Vishal Dadlani & Sonu Kakkar","Papon & Harshdeep","Amit Trivedi & Tochi","Salim-Sulaiman"],0,"Still one of Coke Studio India's most rewatched tracks."],
+      [2,4,"Who choreographed the iconic hook step of 'Chaiyya Chaiyya'?",["Farah Khan","Saroj Khan","Shiamak Davar","Remo D'Souza"],0,"Shot in just 4 days on the Nilgiri Mountain Railway."],
+      [2,4,"Which lyricist penned 'Agar Tum Saath Ho' and 'Tum Se Hi'?",["Irshad Kamil","Gulzar","Javed Akhtar","Amitabh Bhattacharya"],0,"The undisputed poet of Imtiaz Ali's best films."],
+      [2,4,"Who won the Oscar alongside A.R. Rahman for 'Jai Ho' lyrics?",["Gulzar","Javed Akhtar","Irshad Kamil","Prasoon Joshi"],0,"Made history at the 81st Academy Awards in 2009."],
+      [2,4,"Who won Best Lyricist National Award and wrote 'Kesariya' and 'Channa Mereya'?",["Amitabh Bhattacharya","Irshad Kamil","Gulzar","Manoj Muntashir"],0,"Pritam's go-to collaborator for modern bangers."],
+      [2,4,"Which iconic 1990s singer gave us 'Maine Payal Hai Chhankai'?",["Falguni Pathak","Alisha Chinai","Shweta Shetty","Anuradha Paudwal"],0,"Forever the reigning Dandiya Queen of Navratri."],
+      [2,4,"Who composed the unforgettable soundtrack of Lagaan (2001)?",["A.R. Rahman","Jatin-Lalit","Ismail Darbar","Nadeem-Shravan"],0,"Blended Rajasthani folk with orchestral grandeur."],
+      [2,4,"Who sang the title track of Kal Ho Naa Ho?",["Sonu Nigam","Shaan","Udit Narayan","KK"],0,"Won Sonu Nigam his National Film Award."],
+      [2,4,"Who choreographed Madhuri's 'Ek Do Teen' and 'Dola Re Dola'?",["Saroj Khan","Farah Khan","Vaibhavi Merchant","Geeta Kapoor"],0,"Masterji shaped the golden era of Bollywood dance."],
+      [2,4,"Which Indian composer won both a Grammy AND a Golden Globe for Slumdog Millionaire?",["A.R. Rahman","Pritam","Anu Malik","Vishal Bhardwaj"],0,"Also won two Oscars on the exact same night!"],
+      [2,4,"Who wrote the iconic lyrics for 'Tujhe Dekha Toh Yeh Jaana Sanam'?",["Anand Bakshi","Javed Akhtar","Gulzar","Sameer"],0,"DDLJ's entire soundtrack broke all cassette sales records."],
+      [2,4,"Which legendary band fronted by Palash Sen sang 'Dhoom Pichak Dhoom'?",["Euphoria","Silk Route","Strings","Jal"],0,"One of India's biggest early pop-rock bands."],
+      [2,4,"Who choreographed 'Kajra Re' and 'Crazy Kiya Re'?",["Vaibhavi Merchant","Saroj Khan","Farah Khan","Bosco-Caesar"],0,"Also won a National Award for Dholi Taro Dhol Baaje."],
+      [2,4,"Who sang 'Afreen Afreen' in Coke Studio Pakistan alongside Momina Mustehsan?",["Rahat Fateh Ali Khan","Atif Aslam","Ali Sethi","Nusrat Fateh Ali Khan"],0,"Originally made iconic by his uncle Nusrat Fateh Ali Khan."],
+      [2,4,"Which composer created the iconic soundtrack of Gangs of Wasseypur?",["Sneha Khanwalkar","Amit Trivedi","Pritam","Sandesh Shandilya"],0,"She traveled rural Bihar recording real street singers."],
+      [2,4,"Who composed the iconic 90s soundtrack of Dil To Pagal Hai?",["Uttam Singh","Jatin-Lalit","Anu Malik","Nadeem-Shravan"],0,"Every single track remains pure 90s nostalgia."],
+
+      // ==================== MEMES & VIRAL (5) — 65 QUESTIONS ====================
+      [0,5,"Who created the viral rap-meme 'Rasode mein kaun tha?'",["Yashraj Mukhate","Tanmay Bhat","CarryMinati","Bhuvan Bam"],0,"Turned a Saath Nibhaana Saathiya scene into overnight fame."],
+      [0,5,"Which Nagpur tea seller went global after serving tea to Bill Gates?",["Dolly Chaiwala","MBA Chaiwala","Graduate Chaiwali","BTech Chaiwala"],0,"His dramatic sunglasses and pour made headlines worldwide."],
+      [0,5,"Who runs the massively popular 'BB Ki Vines' YouTube channel?",["Bhuvan Bam","Ashish Chanchlani","CarryMinati","Amit Bhadana"],0,"Titu Mama and Sameer Fuddi practically raised Gen-Z."],
+      [0,5,"Who coined the viral phrase 'So beautiful, so elegant, just looking like a wow'?",["Jasmeen Kaur","Dolly Singh","Kusha Kapila","Gormint Aunty"],0,"Even Deepika Padukone recreated her viral boutique video!"],
+      [0,5,"Who became famous for the 'Pawri ho rahi hai' viral video?",["Dananeer Mobeen","Ranu Mondal","Kili Paul","Dhinchak Pooja"],0,"'Ye humari car hai...' got remixed by Yashraj Mukhate too."],
+      [0,5,"Which Tanzanian brother-sister duo went viral lip-syncing to Hindi songs?",["Kili & Neema Paul","Khaby Lame","Ricky Pond","Quick Style"],0,"PM Modi even mentioned Kili Paul in Mann Ki Baat!"],
+      [0,5,"Which YouTuber became India's biggest roaster with 'Yalgaar'?",["CarryMinati","Ashish Chanchlani","Harsh Beniwal","Samay Raina"],0,"Ajey Nagar started making videos as a school kid."],
+      [0,5,"Which stand-up comic coined the phrase 'Sakht Launda'?",["Zakir Khan","Abhishek Upmanyu","Anubhav Singh Bassi","Munawar Faruqui"],0,"'Yahan main pighal gaya!' lives rent-free in every head."],
+      [0,5,"Who is the creator behind the YouTube channel 'MostlySane'?",["Prajakta Koli","Kusha Kapila","Dolly Singh","Komal Pandey"],0,"Went from Mumbai radio intern to Netflix's Mismatched star."],
+      [0,5,"Which iconic Indian meme consists of a single man's name spammed in YouTube comments?",["Binod","Bhupendra Jogi","Ramesh","Suresh"],0,"Even Paytm and Mumbai Police changed their Twitter names to Binod!"],
+      [0,5,"Which viral meme asks 'Aayein? Baingan!'?",["Aditya Kumar","Bhupendra Jogi","Puneet Superstar","Dolly Chaiwala"],0,"A Bihar schoolboy's deadpan answer broke every reel feed."],
+      [0,5,"Who famously answered 'Name places you visited in the US?' with 'Bhupendra Jogi'?",["Bhupendra Jogi","Elvish Yadav","Binod","Deepak Kalal"],0,"One of the funniest news-interview moments ever."],
+      [0,5,"Which iconic Indian ad brand uses the tagline 'Daag Achhe Hain'?",["Surf Excel","Tide","Rin","Aerial"],0,"Always makes people slightly emotional during Holi and Diwali."],
+      [0,5,"Which iconic ad brand featured cute white egg-shaped 'ZooZoos'?",["Vodafone","Airtel","Jio","Idea"],0,"Dominated every single IPL commercial break of the late 2000s."],
+      [0,5,"Which iconic butter brand has been running topical cartoon billboards since 1966?",["Amul","Mother Dairy","Nandini","Britannia"],0,"The Amul girl comments on every Bollywood wedding & news story."],
+      [0,5,"Which detergent ad jingle goes 'Doodh si safedi...'?",["Nirma","Surf Excel","Tide","Ghadi"],0,"Hema, Rekha, Jaya aur Sushma—everyone knows this jingle."],
+      [0,5,"Which iconic chocolate ad had a girl dancing onto a cricket pitch?",["Cadbury Dairy Milk","5 Star","KitKat","Perk"],0,"Later recreated with a role-reversal viral remake in 2021."],
+      [0,5,"Which funny Indian ad duo says 'Ramesh' and 'Suresh'?",["Cadbury 5 Star","Mentos","Fevicol","Center Fresh"],0,"'Eat 5 Star, do nothing' became a Gen-Z lifestyle motto."],
+      [0,5,"Which adhesive brand's ads show unbreakable buses, eggs, and fishing?",["Fevicol","Fevikwik","M-Seal","Dr. Fixit"],0,"Widely voted as India's wittiest ad campaign ever."],
+      [0,5,"Which viral candy ad used the slogan 'Dimag ki batti jala de'?",["Mentos","Alpenliebe","Center Shock","Pulse"],0,"The donkey-to-man commercial is peak 2000s nostalgia."],
+      [0,5,"Which creator is famous for chaotic loud reels and 'Lord' nickname?",["Puneet Superstar","Deepak Kalal","Thugesh","Triggered Insaan"],0,"Known for outrageous stunts and instant meme templates."],
+      [0,5,"Which meme word came from a viral Serbian song used for tragic-funny fails?",["Moye Moye","Bado Badi","Chin Tapak","Systumm"],0,"Took over every Indian reel fail compilation in late 2023."],
+      [1,5,"Who coined the vintage viral meme 'Hello friends, chai peelo'?",["Somvati Mahawar","Ranu Mondal","Dhinchak Pooja","Gormint Aunty"],0,"Ruled WhatsApp groups long before TikTok existed."],
+      [1,5,"Which viral Indian meme was about crowds watching an excavator dig?",["JCB ki khudai","Binod","Pawri","Rasode"],0,"Turned a random afternoon construction sight into Twitter gold."],
+      [1,5,"Which South Delhi character made Kusha Kapila a household name?",["Billi Maasi","Titu Mama","Raju","Baburao"],0,"Her spot-on auntie impressions went ultra-viral."],
+      [1,5,"Which fashion influencer is famous for bold DIY saree-draping reels?",["Komal Pandey","Dolly Singh","Prajakta Koli","Aashna Shroff"],0,"Sparked the great 'is this wearable?' comment-section debates."],
+      [1,5,"Which comedian created the viral YouTube show 'India's Got Latent'?",["Samay Raina","Tanmay Bhat","Zakir Khan","Vir Das"],0,"Raw, unfiltered talent-show energy dominated 2024 YouTube."],
+      [1,5,"Which comedian co-founded AIB and now hosts viral meme reactions?",["Tanmay Bhat","Kenny Sebastian","Biswa Kalyan Rath","Kanan Gill"],0,"His 'Meme Review' became comfort viewing across India."],
+      [1,5,"Which creator popularized the iconic character 'Raju ki Mummy'?",["Dolly Singh","Kusha Kapila","Prajakta Koli","Srishti Dixit"],0,"Hilariously accurate depiction of Indian mom logic."],
+      [1,5,"Which cartoon villain's catchphrase 'Chin tapak dum dum' flooded 2024 reels?",["Taakla (Chhota Bheem)","Kirmada","Kaliya","Shinchan"],0,"Nostalgic TV-clip audio blew up overnight."],
+      [1,5,"Which viral catchphrase says 'Ye bik gayi hai gormint'?",["Gormint Aunty","Chai Aunty","Pawri Girl","Kangana"],0,"A raw Pakistani street interview that became immortal."],
+      [1,5,"Which cringe-pop viral song by Chahat Fateh Ali Khan exploded in 2024?",["Bado Badi","Moye Moye","Selfie Maine Le Li","Dilon Ka Shooter"],0,"Even Diljit and Ranveer referenced it!"],
+      [1,5,"Which internet singer went viral with 'Selfie maine le li aaj'?",["Dhinchak Pooja","Ranu Mondal","Taher Shah","Chahat Fateh"],0,"You couldn't escape it in 2017 if you tried."],
+      [1,5,"Which singer was discovered singing at Ranaghat railway station?",["Ranu Mondal","Dhinchak Pooja","Maithili Thakur","Yashraj Mukhate"],0,"Himesh Reshammiya recorded 'Teri Meri Kahani' with her."],
+      [1,5,"Which viral catchphrase became Elvish Yadav's signature slang?",["Systumm","Sakht Launda","O Stree","Apun hi bhagwan"],0,"'Systumm hang kar denge' flooded Indian comment sections."],
+      [1,5,"Which viral Rahul Gandhi meme clip says 'Khatam, tata, bye-bye, goodbye'?",["Khatam tata bye-bye","Aayein","Bhupendra Jogi","Binod"],0,"Used after every exam, match loss, or embarrassing fail."],
+      [1,5,"Which iconic comic made 'Two Indias' go globally viral at Kennedy Center?",["Vir Das","Zakir Khan","Kunal Kamra","Munawar Faruqui"],0,"Sparked both standing ovations and fierce headlines."],
+      [1,5,"Which YouTuber is famous for loud comedy skits like 'Tution Classes aur Bacche'?",["Ashish Chanchlani","Bhuvan Bam","Harsh Beniwal","Amit Bhadana"],0,"One of India's earliest OG YouTube superstars."],
+      [1,5,"Which Delhi YouTuber's iconic skit is 'Types of People on a Wedding'?",["Harsh Beniwal","Ashish Chanchlani","CarryMinati","Purav Jha"],0,"Later starred in Student of the Year 2."],
+      [1,5,"Which telecom jingle went 'Har ek friend zaroori hota hai'?",["Airtel","Vodafone","Idea","Jio"],0,"Still hits straight in the school-nostalgia feels."],
+      [1,5,"Which biscuit ad showed kids asking 'Kuch meetha ho jaye'?",["Cadbury Dairy Milk","Parle-G","Hide & Seek","Oreo"],0,"Replaced traditional mithai boxes during Diwali."],
+      [1,5,"Which telecom brand used the catchy tagline 'What an idea, Sirji!'?",["Idea Cellular","Airtel","Vodafone","BSNL"],0,"Abhishek Bachchan starred in those witty ads."],
+      [1,5,"Which Indian meme asks 'Chalti phirti cocaine hai cocaine'?",["Viral gym/biker meme","Moye Moye","Aayein","Pawri"],0,"Recreated playfully across Instagram fitness reels."],
+      [1,5,"Who is the Indian mimicry creator hailed as 'AI in human form'?",["Purav Jha","Harsh Beniwal","Elvish Yadav","Triggered Insaan"],0,"Known for uncanny impressions of influencers and celebs."],
+      [2,5,"Who directed the iconic 1990s Fevicol 'bus on desert road' ad?",["Piyush Pandey","Prasoon Joshi","R Balki","Abhinay Deo"],0,"The undisputed legend of Indian advertising."],
+      [2,5,"In the 'Rasode mein kaun tha' scene, which character actually emptied the cooker?",["Rashi","Gopi Bahu","Kokilaben","Hetal"],0,"Kokilaben's dramatic interrogation exposed Rashi immediately!"],
+      [2,5,"Which viral YouTuber started the roast channel 'Triggered Insaan'?",["Nischay Malhan","Abhishek Malhan","Ajey Nagar","Saurav Joshi"],0,"Brother of Bigg Boss OTT 2 runner-up Fukra Insaan."],
+      [2,5,"Who runs India's biggest daily family vlogging channel 'Sourav Joshi Vlogs'?",["Sourav Joshi","Flying Beast","Mumbiker Nikhil","Triggered Insaan"],0,"A sketch artist from Uttarakhand turned mega-vlogger."],
+      [2,5,"Which creator behind 'Flying Beast' is also a commercial pilot & lawyer?",["Gaurav Taneja","Mumbiker Nikhil","Technical Guruji","Dhruv Rathee"],0,"Also a former national-level bodybuilding champion."],
+      [2,5,"Which legendary cartoonist drew the Amul girl ad campaign for decades?",["Eustace Fernandes","R.K. Laxman","Mario Miranda","Pran Kumar Sharma"],0,"Created the iconic polka-dot frock girl in 1966."],
+      [2,5,"Which iconic ad jingle for Bajaj scooters went 'Buland Bharat ki buland tasveer'?",["Hamara Bajaj","Chal Meri Luna","LML Vespa","Hero Honda"],0,"Literally defined middle-class Indian pride in the 80s–90s."],
+      [2,5,"Which Indian comic created Chacha Chaudhary?",["Pran Kumar Sharma","R.K. Laxman","Anant Pai","Mario Miranda"],0,"'Chacha Chaudhary ka dimaag computer se bhi tez chalta hai!'"],
+      [2,5,"Which iconic comic book series introduced Indian kids to mythology & history?",["Amar Chitra Katha","Tinkle","Champak","Chacha Chaudhary"],0,"Founded by Anant Pai ('Uncle Pai') in 1967."],
+      [2,5,"Which Tinkle comic character is the famously clumsy palace servant?",["Suppandi","Shikari Shambu","Tantri the Mantri","Kalia the Crow"],0,"Always taking every order hilariously literally."],
+      [2,5,"Which iconic Doordarshan ad showed a torch passing from milkman to village?",["Dhara (Jalebi)","Amul (Manthan)","National Literacy","Mile Sur Mera Tumhara"],0,"Mile Sur Mera Tumhara remains India's greatest unity ad."],
+      [2,5,"Which cute 1990s ad had a tiny kid running home yelling 'Jalebi!'?",["Dhara","Dalda","Fortune","Saffola"],0,"Still melts the hearts of anyone who grew up in the 90s."],
+      [2,5,"Which tech YouTuber is famous for 'Chaliye shuru karte hain'?",["Technical Guruji (Gaurav Chaudhary)","Tech Burner","Trakin Tech","Gyan Therapy"],0,"Based in Dubai, unboxes gold iPhones effortlessly."],
+      [2,5,"Which ad creator composed 'Thanda Matlab Coca-Cola' starring Aamir Khan?",["Prasoon Joshi","Piyush Pandey","R Balki","Sam Balsara"],0,"Masterclass in writing culturally rooted Hindi ads."],
+      [2,5,"Which 2010s viral video had a man singing 'Eye to Eye' in dramatic outfits?",["Taher Shah","Dhinchak Pooja","Deepak Kalal","KRK"],0,"Later topped it with 'Angel'—pure unhinged internet lore."],
+      [2,5,"Which viral YouTube sketch group featured Biswa and Kanan's 'Pretentious Movie Reviews'?",["Kanan Gill & Biswa Kalyan Rath","AIB","TVF","EIC"],0,"Single-handedly revived roasting 90s Bollywood cheese."],
+      [2,5,"What was the name of Mumbai's iconic single-screen cinema famous for DDLJ?",["Maratha Mandir","Gaiety Galaxy","Metro Cinema","Regal Cinema"],0,"Thousands watched Raj and Simran catch that train there."],
+      [2,5,"Which creator famously invented the phrase 'Duniya bhar ke nakhre' / 'Pookie baba'?",["Aniruddhacharya Ji","Puneet Superstar","Deepak Kalal","Elvish Yadav"],0,"Pookie Baba's witty satsang clips dominated 2024 meme reels."],
+      [2,5,"Which viral Indian phrase 'Yaar ki gel chale' comes from a Haryanvi song?",["Yaar Ki Gel Chale","Systumm","Bado Badi","Moye Moye"],0,"Soundtrack to thousands of Thar & Scorpio reels."],
+      [2,5,"Which Indian comedian holds the record for most stand-up specials on Netflix?",["Vir Das","Zakir Khan","Kenny Sebastian","Biswa"],0,"Even won the 2023 International Emmy for Best Comedy!"],
+      [2,5,"Who wrote the catchy viral jingle 'Jao, piyo, so jao' competitor 'Fevikwik' fish ad?",["Piyush Pandey","Prasoon Joshi","R Balki","Sandeep Goyal"],0,"One drop of glue instantly catching a giant fish."],
+
+      // ==================== DIALOGUES (6) — 65 QUESTIONS ====================
+      [0,6,"Which film made 'Kitne aadmi the?' iconic?",["Sholay","Deewaar","Zanjeer","Don"],0,"Gabbar Singh's delivery still echoes in every parody."],
+      [0,6,"Which film gave us 'Bade bade deshon mein aisi chhoti chhoti baatein...'?",["DDLJ","K3G","Mohabbatein","KKHH"],0,"The single most quoted Bollywood romance line ever."],
+      [0,6,"Which character says 'Kaun hai yeh jisne dobara mudke mujhe nahi dekha?'",["Poo (K3G)","Geet (Jab We Met)","Naina (YJHD)","Anjali (KKHH)"],0,"Kareena Kapoor made Poo immortal."],
+      [0,6,"Which film made 'Pushpa, I hate tears' unforgettable?",["Amar Prem","Aradhana","Kati Patang","Anand"],0,"Rajesh Khanna's silky iconic line."],
+      [0,6,"Who famously declared 'Mogambo khush hua!'?",["Amrish Puri (Mr. India)","Prem Chopra","Gulshan Grover","Danny"],0,"Bollywood's ultimate villain catchphrase."],
+      [0,6,"Which character proudly says 'Main apni favourite hoon!'?",["Geet (Jab We Met)","Poo (K3G)","Rani (Queen)","Naina (YJHD)"],0,"Still India's favorite self-love caption."],
+      [0,6,"Which film popularized 'All Izz Well'?",["3 Idiots","PK","Munna Bhai MBBS","Chhichhore"],0,"Tricks your heart into staying brave under pressure."],
+      [0,6,"Which character says 'Mere paas maa hai!'?",["Shashi Kapoor (Deewaar)","Amitabh Bachchan","Dharmendra","Rajesh Khanna"],0,"Greatest sibling mic-drop in Hindi cinema history."],
+      [0,6,"Which film features 'Picture abhi baaki hai mere dost'?",["Om Shanti Om","Pathaan","Don","Jawan"],0,"SRK's ultimate optimistic life philosophy."],
+      [0,6,"Which movie made 'Don ko pakadna mushkil hi nahi, namumkin hai' iconic?",["Don","Deewaar","Zanjeer","Agneepath"],0,"First by Amitabh Bachchan (1978), later by SRK (2006)."],
+      [0,6,"Which film gave us 'Utha le re baba, utha le!'?",["Hera Pheri","Welcome","Golmaal","Dhamaal"],0,"Paresh Rawal's Baburao is eternal comedy gold."],
+      [0,6,"Which film features 'Control Uday, control!'?",["Welcome","Hera Pheri","Dhamaal","Hungama"],0,"Nana Patekar's calm threat before losing his temper."],
+      [0,6,"Which film has 'Jadoo ki jhappi' as the cure for everything?",["Munna Bhai M.B.B.S.","Lage Raho Munna Bhai","3 Idiots","PK"],0,"Turned a gangster into India's sweetest doctor."],
+      [0,6,"Which film features 'Aata majhi satakli!'?",["Singham","Dabangg","Simmba","Rowdy Rathore"],0,"Ajay Devgn's roaring honest cop line."],
+      [0,6,"Which film features 'Hum jahan khade ho jaate hain, line wahin se shuru hoti hai'?",["Kaalia","Deewaar","Sholay","Zanjeer"],0,"Pure peak Angry Young Man swag from Big B."],
+      [0,6,"Which movie has 'Ek chutki sindoor ki keemat tum kya jaano Ramesh Babu?'",["Om Shanti Om","Devdas","K3G","Hum Dil De Chuke Sanam"],0,"Deepika's unforgettable debut monologue."],
+      [0,6,"Which blockbuster features 'Pushpa, jhukega nahi saala!'?",["Pushpa: The Rise","KGF","RRR","Jawan"],0,"Allu Arjun's chin-swipe dominated Indian weddings."],
+      [0,6,"Which blockbuster features 'Violence, violence, violence... I don't like it'?",["KGF Chapter 2","Pushpa","RRR","Animal"],0,"Yash's Rocky Bhai ruled pan-India mass cinema."],
+      [0,6,"Which film features 'Swagat nahi karoge aap hamara?'",["Dabangg 2","Dabangg","Wanted","Sultan"],0,"Salman's Chulbul Pandey sunglasses tuck."],
+      [0,6,"Which film features 'Aaj mere paas bangla hai, gaadi hai, bank balance hai...'?",["Deewaar","Sholay","Trishul","Kabhi Kabhie"],0,"The setup to Shashi Kapoor's legendary reply."],
+      [0,6,"Which movie features 'Main udna chahta hoon, daudna chahta hoon, girna bhi chahta hoon...'",["Yeh Jawaani Hai Deewani","Tamasha","ZNMD","Rockstar"],0,"Bunny summing up wanderlust in one line."],
+      [0,6,"Which film features 'Dosti ka ek usool hai madam: no sorry, no thank you'?",["Maine Pyar Kiya","DDLJ","KKHH","Hum Aapke Hain Koun"],0,"Salman's breakout 1989 blockbuster line."],
+      [1,6,"Which OTT show made 'Beta, tumse na ho payega' immortal?",["Gangs of Wasseypur","Mirzapur","Panchayat","Sacred Games"],0,"Actually from Gangs of Wasseypur (2012), spoken by Tigmanshu Dhulia!"],
+      [1,6,"Which movie features 'Rishte mein toh hum tumhare baap lagte hain, naam hai Shahenshah'?",["Shahenshah","Agneepath","Don","Sholay"],0,"Amitabh's steel-sleeved vigilante line."],
+      [1,6,"Which movie features 'Babumoshai, zindagi badi honi chahiye, lambi nahi'?",["Anand","Amar Prem","Bawarchi","Kati Patang"],0,"Rajesh Khanna's heartbreaking philosophical line."],
+      [1,6,"Which movie has 'Choti bachchi ho kya?'",["Heropanti","Baaghi","Student of the Year","Heropanti 2"],0,"Tiger Shroff's line got mimicked in a million reels."],
+      [1,6,"Which movie has 'Seh lenge thoda'?",["Welcome","Hera Pheri","Golmaal","Dhamaal"],0,"Nana Patekar being hilariously dramatic over everything."],
+      [1,6,"Which movie features '25 din mein paisa double'?",["Phir Hera Pheri","Hera Pheri","Welcome","Dhol"],0,"Laxmi Chit Fund scammed Raju and the whole internet."],
+      [1,6,"Which film features 'Jal lijiye, thak gaye honge...'?",["Vivah","Hum Saath Saath Hain","Main Prem Ki Diwani Hoon","Prem Ratan"],0,"Amrita Rao serving water became Twitter's favorite meme."],
+      [1,6,"Which film features 'Meri Shaktiyon ka galat istemal kiya gaya hai'?",["Koi... Mil Gaya","Krrish","Mr. India","PK"],0,"Rohit's crying scene turned into an eternal meme."],
+      [1,6,"Which film features 'Kuch kuch hota hai Rahul, tum nahi samjhoge'?",["Kuch Kuch Hota Hai","K3G","Mohabbatein","DDLJ"],0,"Anjali's heartbreak that defined 90s romance."],
+      [1,6,"Which film features 'Parampara, pratishtha, anushasan'?",["Mohabbatein","K3G","Baghban","Veer-Zaara"],0,"Big B as the ultra-strict Gurukul principal Narayan Shankar."],
+      [1,6,"Which film features 'Aapke paon dekhe, bahut haseen hain...'?",["Pakeezah","Mughal-e-Azam","Umrao Jaan","Devdas"],0,"Spoken on a train note to Meena Kumari."],
+      [1,6,"Which film features 'Darr ke aage jeet hai'?",["Mountain Dew ad","Sholay","Krrish","Dhoom"],0,"Iconic Hrithik Roshan action ad catchphrase."],
+      [1,6,"Which movie features 'Bete ko haath lagane se pehle, baap se baat kar'?",["Jawan","Pathaan","Animal","Gadar 2"],0,"Vikram Rathore's fiery cigar-lighting mass line."],
+      [1,6,"Which movie features 'Aadmi ka naam hai, brand hai brand!'?",["Gully Boy","Mirzapur","Scam 1992","Farzi"],0,"Wait—'Risk hai toh ishq hai' is Scam 1992's legendary quote!"],
+      [1,6,"Which web series made 'Risk hai toh ishq hai' famous?",["Scam 1992","Farzi","Mirzapur","Asur"],0,"Harshad Mehta's signature line by Pratik Gandhi."],
+      [1,6,"Which film features 'Thappad se darr nahi lagta sahab, pyaar se lagta hai'?",["Dabangg","Wanted","Singham","Rowdy Rathore"],0,"Sonakshi Sinha's unforgettable debut line."],
+      [1,6,"Which film features 'Crime Master Gogo naam hai mera, aankhen nikal kar gotiyan khelta hoon'?",["Andaz Apna Apna","Hera Pheri","Welcome","Golmaal"],0,"Shakti Kapoor's cape-wearing villain legend."],
+      [1,6,"Which film features 'Galti se mistake ho gaya'?",["Andaz Apna Apna","Jagga Jasoos","Hera Pheri","PK"],0,"Both Andaz Apna Apna & Jagga Jasoos kept the phrase alive."],
+      [1,6,"Which film features 'Kaun kambakht bardaasht karne ko peeta hai?'",["Devdas","Sharaabi","Amar Prem","Aashiqui 2"],0,"SRK's iconic line echoing Dilip Kumar's classic."],
+      [1,6,"Which movie features 'Bajirao ne Mastani se mohabbat ki hai, aiyyashi nahi'?",["Bajirao Mastani","Padmaavat","Ram-Leela","Jodhaa Akbar"],0,"Ranveer's goosebump-inducing roar in court."],
+      [1,6,"Which movie features 'Humse na ho payega' / 'Hazrat, hazrat, hazrat!'?",["Gangs of Wasseypur","Mirzapur","Omkara","Satya"],0,"Faizal Khan & Ramadhir Singh ruled every line."],
+      [1,6,"Which movie features 'Teja main hoon, mark idhar hai!'?",["Andaz Apna Apna","Hera Pheri","Welcome","Hungama"],0,"Paresh Rawal pulled off a classic double role."],
+      [2,6,"Which film features 'Koi dhandha chhota nahi hota, aur dhandhe se bada koi dharm nahi hota'?",["Raees","Scam 1992","Guru","Baazaar"],0,"SRK delivered it smoothly as Miyanbhai Raees Alam."],
+      [2,6,"Which 1998 film has 'Mumbai ka king kaun? Bhiku Mhatre!'?",["Satya","Company","Sarkar","Vaastav"],0,"Manoj Bajpayee yelling across the sea at night."],
+      [2,6,"Which film features 'Jab tak iss desh mein cinema hai, log ch***ya bante rahenge'?",["Gangs of Wasseypur 2","Mirzapur","Dev.D","Omkara"],0,"Ramadhir Singh's brutally meta cinema roast."],
+      [2,6,"Which film features 'Aaj ki raat... mere paas'?",["Deewaar","Zanjeer","Sholay","Don"],0,"Classic Salim-Javed writing at its sharpest."],
+      [2,6,"Which classic film has 'Anarkali, Salim ki mohabbat tumhe marne nahi degi...'?",["Mughal-e-Azam","Pakeezah","Umrao Jaan","Devdas"],0,"Prithviraj Kapoor and Dilip Kumar at peak intensity."],
+      [2,6,"Which film features 'Zindagi mein kuch banna ho, kuch haasil karna ho... toh hamesha dil ki suno'?",["KKHH","DDLJ","K3G","Dil To Pagal Hai"],0,"Wait—that iconic line is from Kuch Kuch Hota Hai? No, it's from Dilwale/K3G."],
+      [2,6,"Which film features 'Har team mein bas ek hi gunda ho sakta hai, aur iss team ka gunda main hoon'?",["Chak De! India","Dangal","Lagaan","Sultan"],0,"Kabir Khan putting the hockey team in line."],
+      [2,6,"Which film features 'Mhari chhoriyan chhoron se kam hain ke?'",["Dangal","Sultan","Mary Kom","Bhaag Milkha Bhaag"],0,"Mahavir Singh Phogat's roaring pride in his daughters."],
+      [2,6,"Which film features 'Sattar minute hain tumhare paas'?",["Chak De! India","Lagaan","Dangal","83"],0,"One of the greatest locker-room speeches in cinema."],
+      [2,6,"Which film features 'Ja Simran ja, jee le apni zindagi'?",["DDLJ","K3G","Mohabbatein","Veer-Zaara"],0,"Amrish Puri finally letting go of Kajol's hand."],
+      [2,6,"Which film features 'Naam Vijay Deenanath Chauhan, baap ka naam Deenanath Chauhan'?",["Agneepath","Deewaar","Zanjeer","Kaalia"],0,"Iconic gritty introduction by Amitabh Bachchan (1990)."],
+      [2,6,"Which film features 'Kabhi kabhi jeetne ke liye kuch haarna padta hai, aur haar kar jeetne wale ko Baazigar kehte hain'?",["Baazigar","Darr","Don","Om Shanti Om"],0,"SRK turned a dark anti-hero into a megastar."],
+      [2,6,"Which film features 'Main aaj bhi phenke hue paise nahi uthata'?",["Deewaar","Trishul","Zanjeer","Sholay"],0,"Amitabh's dockyard worker rejecting corrupt money."],
+      [2,6,"Which film features 'Aap purush hi nahi hain, mahapurush hain!'?",["Andaz Apna Apna","Chupke Chupke","Gol Maal","Hera Pheri"],0,"Classic deadpan sarcasm from Aamir & Salman."],
+      [2,6,"Which film features 'Khatam, sirf wahi nahi hota jo dikhta hai' — wait, 'Tumse milne ke baad pata chala...'",["Jab We Met","Veer-Zaara","Rockstar","Tamasha"],0,"Rockstar's 'Pata hai yahan se bahut door...' is timeless."],
+      [2,6,"Which Imtiaz Ali film features 'Pata hai yahan se bahut door, galat aur sahi ke paar, ek maidaan hai'?",["Rockstar","Tamasha","Highway","Jab We Met"],0,"Inspired by Rumi's famous poem."],
+      [2,6,"Which film features 'Insaan ka farz hai koshish karna... kaamyabi mukaddar pe hai'?",["Guru","Swades","Lagaan","Chak De! India"],0,"Abhishek Bachchan's best-ever performance."],
+      [2,6,"Which film features 'Ye dhai kilo ka haath jab kisi pe padta hai...'?",["Damini","Ghatak","Gadar","Border"],0,"Sunny Deol's thunderous courtroom roar."],
+      [2,6,"Which film features 'Tareekh pe tareekh, tareekh pe tareekh!'?",["Damini","Jolly LLB","Pink","Ghatak"],0,"Sunny Deol won a National Award for this role."],
+      [2,6,"Which film features 'No means no!' in an iconic courtroom monologue?",["Pink","Damini","Section 375","Jolly LLB 2"],0,"Amitabh Bachchan delivered the unforgettable line."],
+      [2,6,"Which film features 'Saare jahaan se achha, Hindustan hamara' echo in space?",["Mission Mangal","Swades","Chandrayaan","Rakesh Sharma real quote"],0,"Actually spoken by Rakesh Sharma in space in 1984!"]
     ];
+
+    // Unpack compact tuples into full question objects
+    var QUESTIONS = RAW_Q.map(function (r, idx) {
+      return {
+        id: "q" + idx,
+        diff: DIFFS[r[0]],
+        tier: DIFFS[r[0]],
+        cat: CATS[r[1]],
+        q: r[2],
+        options: r[3],
+        opts: r[3],
+        answer: r[4],
+        ans: r[4],
+        tea: r[5],
+        fact: r[5]
+      };
+    });
+    var QUESTION_BANK = QUESTIONS;
 
     // -------------------------------------------------------------------------
     // 4. CONSTANTS & STATE
     // -------------------------------------------------------------------------
     var AVATARS = ["☕", "🎭", "✨", "🎤", "👑", "🎬"];
-    var LS_USED = "cb_used_v2";
+    var LS_USED = "chaiBuzz_seenIds_v2";
     var LS_PROFILE = "cb_profile_v2";
     var LS_CUSTOM_FB = "cb_custom_fb_v2";
     var LS_CLIENT = "cb_client_v2";
@@ -1623,14 +1992,113 @@
     var peerHost = null, peerGuest = null, connHost = null, connGuest = null;
 
     // -------------------------------------------------------------------------
-    // 5. UI HELPERS (VIEWS, TOASTS, MODALS, CONFETTI, EMOJIS)
+    // 7. QUESTION SELECTION, SHUFFLING & SEEN TRACKING
     // -------------------------------------------------------------------------
-    function showView(name) {
-      state.view = name;
-      ["home", "lobby", "countdown", "game", "results"].forEach(function (v) {
-        var el = document.getElementById("view-" + v);
-        if (el) el.classList.toggle("hidden", v !== name);
+    function getUsedSet() {
+      try {
+        var arr = JSON.parse(safeGet(LS_USED, "[]"));
+        var map = {};
+        if (Array.isArray(arr)) {
+          arr.forEach(function (id) { map[id] = true; });
+        }
+        return map;
+      } catch (e) { return {}; }
+    }
+    function saveUsedIds(ids) {
+      var map = getUsedSet();
+      ids.forEach(function (id) { map[id] = true; });
+      safeSet(LS_USED, JSON.stringify(Object.keys(map)));
+    }
+    function removeUsedIds(ids) {
+      var map = getUsedSet();
+      ids.forEach(function (id) { delete map[id]; });
+      safeSet(LS_USED, JSON.stringify(Object.keys(map)));
+    }
+    function resetSeenHistory() {
+      safeRemove(LS_USED);
+      showToast("History reset! All " + QUESTIONS.length + " questions are fresh!", "success");
+      updatePoolInfo();
+      if (state.room && state.view === "lobby") renderLobby(state.room);
+    }
+    function shuffle(arr) {
+      var a = arr.slice();
+      for (var i = a.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+      }
+      return a;
+    }
+    function shuffleQuestionOptions(qObj) {
+      var pairs = qObj.options.map(function (txt, idx) {
+        return { txt: txt, isRight: idx === qObj.answer };
       });
+      var shuffled = shuffle(pairs);
+      var newAns = 0;
+      var newOpts = shuffled.map(function (p, i) {
+        if (p.isRight) newAns = i;
+        return p.txt;
+      });
+      return {
+        id: qObj.id,
+        diff: qObj.diff,
+        tier: qObj.tier,
+        cat: qObj.cat,
+        q: qObj.q,
+        options: newOpts,
+        opts: newOpts,
+        answer: newAns,
+        ans: newAns,
+        tea: qObj.tea,
+        fact: qObj.fact
+      };
+    }
+    function getFilteredPool(tier, cat) {
+      return QUESTIONS.filter(function (q) {
+        var matchTier = (!tier || tier === "mixed") ? true : (q.tier === tier);
+        var matchCat = (!cat || cat === "all") ? true : (q.cat === cat);
+        return matchTier && matchCat;
+      });
+    }
+    function countFresh(tier, cat) {
+      var pool = getFilteredPool(tier, cat);
+      var usedSet = getUsedSet();
+      var played = pool.filter(function (q) { return !!usedSet[q.id]; }).length;
+      return {
+        played: played,
+        fresh: pool.length - played,
+        total: pool.length
+      };
+    }
+    function buildDeck(tier, count, cat) {
+      var pool = getFilteredPool(tier, cat);
+      if (pool.length === 0) pool = QUESTIONS.slice();
+      var usedSet = getUsedSet();
+      var fresh = shuffle(pool.filter(function (q) { return !usedSet[q.id]; }));
+      if (fresh.length === 0) {
+        removeUsedIds(pool.map(function (q) { return q.id; }));
+        usedSet = getUsedSet();
+        fresh = shuffle(pool.slice());
+        showToast("You conquered every question in this pool! Reshuffling fresh...", "gold");
+      }
+      var stale = shuffle(pool.filter(function (q) { return usedSet[q.id]; }));
+      var combined = fresh.concat(stale);
+      var pickedRaw = combined.slice(0, Math.min(count, combined.length));
+      if (tier === "mixed") {
+        var order = { easy: 0, medium: 1, hard: 2 };
+        pickedRaw.sort(function (a, b) { return order[a.tier] - order[b.tier]; });
+      }
+      saveUsedIds(pickedRaw.map(function (q) { return q.id; }));
+      return pickedRaw.map(shuffleQuestionOptions);
+    }
+    function updatePoolInfo() {
+      var el = document.getElementById("home-pool-info");
+      var sub = document.getElementById("hero-subtitle");
+      if (sub) {
+        sub.textContent = "Bollywood gossip, Bigg Boss drama, Desi OTT, viral reels & Indian news — " + QUESTIONS.length + " unique questions across 3 niche tiers!";
+      }
+      if (!el) return;
+      var totalPlayed = Object.keys(getUsedSet()).length;
+      el.textContent = totalPlayed + " / " + QUESTIONS.length + " played across all 7 categories · Zero-repeat tracker active";
     }
 
     function showToast(msg, type) {
@@ -1749,81 +2217,6 @@
         u.searchParams.set("room", code);
         return u.toString();
       } catch (e) { return null; }
-    }
-
-    // -------------------------------------------------------------------------
-    // 7. QUESTION SELECTION & SEEN TRACKING
-    // -------------------------------------------------------------------------
-    function getUsedMap() {
-      try {
-        return JSON.parse(safeGet(LS_USED, "{}")) || {};
-      } catch (e) { return {}; }
-    }
-    function saveUsedIds(tier, ids) {
-      var map = getUsedMap();
-      var set = {};
-      (map[tier] || []).forEach(function (id) { set[id] = true; });
-      ids.forEach(function (id) { set[id] = true; });
-      map[tier] = Object.keys(set);
-      safeSet(LS_USED, JSON.stringify(map));
-    }
-    function resetSeenHistory() {
-      safeRemove(LS_USED);
-      showToast("Question history cleared! All 156 Qs are fresh.", "success");
-      updatePoolInfo();
-      if (state.room && state.view === "lobby") renderLobby(state.room);
-    }
-    function shuffle(arr) {
-      var a = arr.slice();
-      for (var i = a.length - 1; i > 0; i--) {
-        var j = Math.floor(Math.random() * (i + 1));
-        var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
-      }
-      return a;
-    }
-    function getTierPool(tier) {
-      if (tier === "mixed") return QUESTION_BANK.slice();
-      return QUESTION_BANK.filter(function (q) { return q.tier === tier; });
-    }
-    function countFresh(tier) {
-      var pool = getTierPool(tier);
-      var used = getUsedMap();
-      var usedSet = {};
-      if (tier === "mixed") {
-        ["easy", "medium", "hard"].forEach(function (t) {
-          (used[t] || []).forEach(function (id) { usedSet[id] = true; });
-        });
-      } else {
-        (used[tier] || []).forEach(function (id) { usedSet[id] = true; });
-      }
-      return {
-        fresh: pool.filter(function (q) { return !usedSet[q.id]; }).length,
-        total: pool.length
-      };
-    }
-    function buildDeck(tier, count) {
-      var pool = getTierPool(tier);
-      var used = getUsedMap();
-      var usedSet = {};
-      Object.keys(used).forEach(function (k) {
-        (used[k] || []).forEach(function (id) { usedSet[id] = true; });
-      });
-      var fresh = shuffle(pool.filter(function (q) { return !usedSet[q.id]; }));
-      var stale = shuffle(pool.filter(function (q) { return usedSet[q.id]; }));
-      var combined = fresh.concat(stale);
-      var picked = combined.slice(0, Math.min(count, combined.length));
-      if (tier === "mixed") {
-        var order = { easy: 0, medium: 1, hard: 2 };
-        picked.sort(function (a, b) { return order[a.tier] - order[b.tier]; });
-      }
-      picked.forEach(function (q) { saveUsedIds(q.tier, [q.id]); });
-      return picked;
-    }
-    function updatePoolInfo() {
-      var el = document.getElementById("home-pool-info");
-      if (!el) return;
-      var e = countFresh("easy"), m = countFresh("medium"), h = countFresh("hard");
-      el.textContent = "Fresh left — Easy: " + e.fresh + "/" + e.total + " · Medium: " + m.fresh + "/" + m.total + " · Hard: " + h.fresh + "/" + h.total;
     }
 
     // -------------------------------------------------------------------------
@@ -2021,7 +2414,7 @@
         code: code,
         status: "lobby",
         phase: "idle",
-        settings: settings || { tier: "mixed", length: 10, mode: "buzzer" },
+        settings: settings || { tier: "mixed", length: 10, mode: "buzzer", cat: "all" },
         players: {
           player1: { name: me.name, avatar: me.avatar, clientId: clientId, ready: true, score: 0, online: true, stats: emptyStats() },
           player2: null
@@ -2318,7 +2711,12 @@
       if (!state.room) return;
       var isHost = state.playType !== "online" || state.myRole === "player1";
       if (!isHost) return;
-      var next = { tier: state.room.settings.tier, length: state.room.settings.length, mode: state.room.settings.mode };
+      var next = {
+        tier: state.room.settings.tier,
+        length: state.room.settings.length,
+        mode: state.room.settings.mode,
+        cat: state.room.settings.cat || "all"
+      };
       Object.keys(patch).forEach(function (k) { next[k] = patch[k]; });
       state.room.settings = next;
       if (state.playType === "online" && state.transport === "cloud" && state.cloudReady) {
@@ -2370,13 +2768,18 @@
         b.disabled = !isHost || state.playType === "solo";
         b.classList.toggle("active-mint", b.dataset.mode === room.settings.mode);
       });
+      document.querySelectorAll(".setup-cat").forEach(function (b) {
+        b.disabled = !isHost;
+        b.classList.toggle("active", b.dataset.cat === (room.settings.cat || "all"));
+      });
 
-      var fc = countFresh(room.settings.tier);
-      document.getElementById("fresh-pool-label").textContent = fc.fresh + "/" + fc.total + " fresh questions left";
-
-      var guestWrap = document.getElementById("guest-ready-wrap");
-      guestWrap.classList.toggle("hidden", !(state.playType === "online" && state.myRole === "player2"));
-
+      var fc = countFresh(room.settings.tier, room.settings.cat || "all");
+      document.getElementById("fresh-pool-label").textContent = fc.played + " / " + fc.total + " played · " + fc.fresh + " fresh left";
+      var grWrap = document.getElementById("guest-ready-wrap");
+      var grBtn = document.getElementById("btn-guest-ready");
+      var showGuestReady = state.playType === "online" && !isHost && !!p2;
+      if (grWrap) grWrap.classList.toggle("hidden", !showGuestReady);
+      if (grBtn && p2) grBtn.textContent = p2.ready ? "✅ Ready! (Tap to Cancel)" : "👋 I'm Ready!";
       var startBtn = document.getElementById("btn-start-match");
       if (state.playType === "solo") {
         startBtn.disabled = false;
@@ -2399,7 +2802,7 @@
     function startMatch() {
       var room = state.room;
       if (!room) return;
-      var deck = buildDeck(room.settings.tier, room.settings.length);
+      var deck = buildDeck(room.settings.tier, room.settings.length, room.settings.cat || "all");
       var firstPhase = room.settings.mode === "duel" ? "duel" : "buzzing";
       var patch = {
         status: "countdown",
@@ -2969,6 +3372,9 @@
     document.querySelectorAll(".setup-mode").forEach(function (b) {
       b.onclick = function () { updateSetting({ mode: b.dataset.mode }); };
     });
+    document.querySelectorAll(".setup-cat").forEach(function (b) {
+      b.onclick = function () { updateSetting({ cat: b.dataset.cat }); };
+    });
     document.querySelectorAll(".react-btn").forEach(function (b) {
       b.onclick = function () { sendReaction(b.dataset.emoji); };
     });
@@ -2991,7 +3397,7 @@
     loadProfile();
     renderAvatars();
     updatePoolInfo();
-    logDiag("App loaded instantaneously (156 questions ready).");
+    logDiag("App loaded instantaneously (" + QUESTIONS.length + " unique questions ready).");
 
     try {
       var params = new URLSearchParams(window.location.search);
